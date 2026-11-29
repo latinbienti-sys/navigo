@@ -250,6 +250,41 @@ window.NAVIGO_DATA = (function () {
       reto: "Decidir aunque falte información y tolerar la imperfección." }
   };
 
+  // ---------- Modelo DISC (Marston, 1928) ----------
+  // DISC usa los mismos dos ejes que la Expedición: ritmo (activo/reservado) × foco (tareas/personas).
+  //   D = Acción · I = Conexión · S = Calma · C = Precisión
+  // holland: tipos RIASEC con los que cada estilo DISC suele coincidir (afinidad orientativa).
+  const DISC = {
+    orden: ["D", "I", "S", "C"],
+    dim: {
+      D: { letra: "D", nombre: "Dominancia", tend: "accion", color: "#e0464f", holland: ["E", "R"],
+        desc: "Directo(a), resolutivo(a) y orientado(a) a resultados. Prefieres decidir rápido, asumir retos y tener autonomía.",
+        trabajo: "ambientes con metas claras, desafíos y libertad para decidir",
+        comunica: "Háblale directo, ve al punto y muéstrale el resultado esperado." },
+      I: { letra: "I", nombre: "Influencia", tend: "conexion", color: "#ffb020", holland: ["S", "E", "A"],
+        desc: "Sociable, persuasivo(a) y entusiasta. Te enfocas en las relaciones, la comunicación abierta y en motivar a otros.",
+        trabajo: "ambientes dinámicos, con gente, reconocimiento y espacio para ideas",
+        comunica: "Dale espacio para conversar, reconoce sus ideas y evita exceso de detalle." },
+      S: { letra: "S", nombre: "Estabilidad", tend: "calma", color: "#21a67a", holland: ["S", "C"],
+        desc: "Paciente, cooperador(a) y constante. Valoras la armonía, el trabajo en equipo y los ritmos predecibles.",
+        trabajo: "equipos estables, con buen clima, roles claros y tiempo para hacer bien las cosas",
+        comunica: "Sé cercano(a) y sereno(a), anticipa los cambios y explica el porqué." },
+      C: { letra: "C", nombre: "Cumplimiento", tend: "precision", color: "#2f7de0", holland: ["I", "C", "R"],
+        desc: "Analítico(a), metódico(a) y detallista. Priorizas la precisión, los datos verificables y los procesos claros.",
+        trabajo: "ambientes ordenados, con criterios de calidad, datos y tiempo para analizar",
+        comunica: "Dale información precisa, por escrito si es posible, y tiempo para pensar." }
+    },
+    // Combinaciones de estilo principal + secundario (sin importar el orden).
+    combos: {
+      DI: { n: "Impulsor persuasivo", d: "Lideras con energía y convences a otros para lograr metas ambiciosas." },
+      DS: { n: "Ejecutor constante", d: "Persigues resultados con perseverancia y sin perder la calma." },
+      DC: { n: "Resolutor exigente", d: "Enfrentas retos difíciles con estándares altos y pensamiento lógico." },
+      IS: { n: "Consejero cercano", d: "Motivas y acompañas: la gente confía en ti y se siente escuchada." },
+      IC: { n: "Comunicador analítico", d: "Explicas ideas complejas con entusiasmo y con datos que las respaldan." },
+      SC: { n: "Especialista confiable", d: "Trabajas de forma metódica, colaboradora y con mucha calidad." }
+    }
+  };
+
   // Escenas de la misión. p: puntos ocultos por tendencia; r: nivel de riesgo (0–1) cuando aplica.
   const MISION = [
     { tipo: "eleccion", s: "Al pie del tepuy Roraima, el guía pemón te cuenta que un equipo de científicos quedó atrapado en la cima por la neblina. La tormenta llega en pocas horas. Eres quien coordina la expedición.",
@@ -346,5 +381,5 @@ window.NAVIGO_DATA = (function () {
   const HOBBIES = ["Deportes", "Música", "Videojuegos", "Dibujo", "Lectura", "Redes sociales", "Cocina", "Naturaleza", "Tecnología", "Baile", "Voluntariado", "Mecánica"];
   const MATERIAS = ["Matemática", "Física", "Química", "Biología", "Castellano", "Inglés", "Historia", "Geografía", "Arte", "Educación física", "Informática", "Orientación y convivencia"];
 
-  return { TENDENCIAS_ESTILO, MISION, RIASEC, INTERESES, APTITUDES, LOGICA, VERBAL, MEMORIA_FICHAS, COMPETENCIAS, ESCENARIOS, VALORES, TENDENCIAS, MITOS, CARRERAS, ESTACIONES, RANGOS, COMPANEROS, HOBBIES, MATERIAS };
+  return { TENDENCIAS_ESTILO, DISC, MISION, RIASEC, INTERESES, APTITUDES, LOGICA, VERBAL, MEMORIA_FICHAS, COMPETENCIAS, ESCENARIOS, VALORES, TENDENCIAS, MITOS, CARRERAS, ESTACIONES, RANGOS, COMPANEROS, HOBBIES, MATERIAS };
 })();

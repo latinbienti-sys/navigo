@@ -730,12 +730,72 @@
     persistencia: { nombre: "Persistencia", corto: "Persistencia" }
   };
   function ritmoTxt(s) { return s < 3 ? "decisiones ágiles" : s > 7 ? "decisiones reflexivas" : "ritmo equilibrado"; }
+  // ----- Lectura DISC (Marston) del estilo de la Expedición -----
+  const LETRA_DISC = { accion: "D", conexion: "I", calma: "S", precision: "C" };
+  function discDe(E) {
+    if (!E || !E.shares) return null;
+    const X = D.DISC, sc = {};
+    X.orden.forEach((L) => (sc[L] = E.shares[X.dim[L].tend] || 0));
+    const p = LETRA_DISC[E.principal], s = LETRA_DISC[E.secundario];
+    const par = X.orden.filter((L) => L === p || L === s).join("");
+    const combo = X.combos[par] || { n: X.dim[p].nombre, d: "" };
+    // Notación DISC: letra mayúscula principal + minúscula secundaria (p. ej., «Di»)
+    return { p, s, scores: sc, codigo: p + s.toLowerCase(), combo };
+  }
+  // Integración DISC + Holland: ¿la forma de actuar coincide con lo que interesa?
+  function discHolland(E) {
+    const ds = discDe(E);
+    if (!ds || !S.intereses || !Object.keys(S.intereses).length) return null;
+    const code = hollandCode(), X = D.DISC.dim;
+    let pts = 0;
+    [...code].forEach((k, i) => {
+      const w = 3 - i;
+      if (X[ds.p].holland.includes(k)) pts += 2 * w;
+      else if (X[ds.s].holland.includes(k)) pts += w;
+    });
+    const nivel = pts >= 6 ? "Alta" : pts >= 3 ? "Media" : "Baja";
+    return { ds, code, pts, nivel };
+  }
+  function discHtml(E) {
+    const ds = discDe(E); if (!ds) return "";
+    const X = D.DISC, dp = X.dim[ds.p], dsec = X.dim[ds.s];
+    const meta = {}; X.orden.forEach((L) => (meta[L] = { corto: `${L} · ${X.dim[L].nombre}` }));
+    const ih = discHolland(E);
+    let integ = "";
+    if (ih) {
+      const R0 = D.RIASEC[ih.code[0]];
+      const msg = ih.nivel === "Alta"
+        ? `Tu forma de actuar y lo que te interesa apuntan en la misma dirección: el perfil <b>${R0.nombre}</b> suele expresarse con un estilo como el tuyo. Es una señal sólida para tus opciones.`
+        : ih.nivel === "Media"
+          ? `Tu estilo y tus intereses coinciden en parte. Busca carreras <b>${R0.nombre.toLowerCase()}s</b> donde también puedas trabajar en ${dp.trabajo}.`
+          : `Tus intereses (<b>${R0.nombre}</b>) y tu estilo (<b>${dp.nombre}</b>) van por caminos distintos. No es un problema: puedes aportar un estilo poco común en ese campo. Vale la pena conversarlo con tu orientador(a).`;
+      integ = `<div class="card" style="margin-top:12px;border-left:5px solid ${dp.color}">
+        <h4 style="margin:0 0 .3em">🔗 Lectura integrada: Holland + DISC</h4>
+        <p class="small" style="margin:0 0 .4em">Te interesa lo <b>${R0.nombre.toLowerCase()}</b> («${R0.alias.toLowerCase()}», código <b>${ih.code}</b>) y actúas con estilo <b>${ds.combo.n.toLowerCase()}</b> (DISC <b>${ds.codigo}</b>).</p>
+        <p class="small" style="margin:0">Coherencia entre intereses y estilo: <b>${ih.nivel}</b>. ${msg}</p>
+      </div>`;
+    }
+    return `<div class="card" style="margin-top:12px">
+        <div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div style="flex:1 1 260px">
+            <div class="muted small" style="font-weight:800;text-transform:uppercase">Tu perfil DISC</div>
+            <div class="code" style="font-size:2rem;color:${dp.color}">${ds.codigo} · ${esc(ds.combo.n)}</div>
+            <p class="small" style="margin:.3em 0"><b style="color:${dp.color}">${dp.letra} — ${dp.nombre}:</b> ${dp.desc}</p>
+            <p class="small" style="margin:.3em 0"><b style="color:${dsec.color}">${dsec.letra} — ${dsec.nombre} (secundario):</b> ${dsec.desc}</p>
+            ${ds.combo.d ? `<p class="small" style="margin:.3em 0">${ds.combo.d}</p>` : ""}
+            <p class="small" style="margin:.3em 0"><b>Te sentirás cómodo(a) en</b> ${dp.trabajo}.</p>
+            <p class="small muted" style="margin:.3em 0"><b>Cómo comunicarse contigo:</b> ${dp.comunica}</p>
+          </div>
+          <div style="flex:1 1 220px"><h4 style="margin-top:0">Intensidad D · I · S · C</h4>${bars(ds.scores, meta, (L) => X.dim[L].color)}</div>
+        </div>
+      </div>${integ}`;
+  }
   function cuadrante(sh) {
     const acel = sh.accion + sh.conexion - (sh.calma + sh.precision);
     const pers = sh.conexion + sh.calma - (sh.accion + sh.precision);
     const x = 130 + clamp(pers, -100, 100) * 1.0, y = 130 - clamp(acel, -100, 100) * 1.0;
     const T = D.TENDENCIAS_ESTILO;
-    const q = (k, tx, ty, anchor) => `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="12" font-weight="800" fill="${T[k].color}">${T[k].nombre}</text>`;
+    const q = (k, tx, ty, anchor) => `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="12" font-weight="800" fill="${T[k].color}">${LETRA_DISC[k]} · ${T[k].nombre}</text>`;
     return `<svg class="radar" viewBox="0 0 260 270" role="img" aria-label="Mapa de estilo: ritmo ${acel >= 0 ? "acelerado" : "pausado"}, foco en ${pers >= 0 ? "personas" : "tareas"}">
       <rect x="20" y="20" width="110" height="110" fill="${T.accion.color}" opacity=".10"/><rect x="130" y="20" width="110" height="110" fill="${T.conexion.color}" opacity=".12"/>
       <rect x="130" y="130" width="110" height="110" fill="${T.calma.color}" opacity=".10"/><rect x="20" y="130" width="110" height="110" fill="${T.precision.color}" opacity=".10"/>
@@ -761,8 +821,8 @@
         </div>
         ${cuadrante(E.shares)}
       </div>
-      <div class="grid g2" style="margin-top:6px">
-        <div><h4>Cómo se reparte tu energía</h4>${bars(E.shares, { accion: { corto: T.accion.nombre }, conexion: { corto: T.conexion.nombre }, calma: { corto: T.calma.nombre }, precision: { corto: T.precision.nombre } }, (k) => T[k].color)}</div>
+      ${discHtml(E)}
+      <div style="margin-top:12px;max-width:640px">
         <div><h4>Lo que mostraron tus decisiones</h4>${bars(E.indicadores, INDICADORES, () => "#c27c0e")}
           <p class="small muted" style="margin-top:8px">⏱️ Ritmo: ${E.ritmoSeg} s por decisión, descontando el tiempo de lectura (${ritmoTxt(E.ritmoSeg)}).</p></div>
       </div>
@@ -1288,7 +1348,7 @@
       <div class="grid g2" style="margin-top:12px">
         <div><h4>Criterios evaluados</h4>${bars(T.scores, CRITERIOS_TEL, () => "#d62839")}</div>
         <div><h4>Evidencias registradas en el juego</h4>
-          <table class="small"><tbody>
+          <div class="table-wrap"><table class="small"><tbody>
             <tr><td>Ráfagas anticipadas (frenó antes)</td><td><b>${st.anticipadas}/${st.rafagas}</b></td></tr>
             <tr><td>Paradas de emergencia</td><td><b>${st.emergencias}</b></td></tr>
             <tr><td>Llamadas de radio respondidas</td><td><b>${st.radio}</b></td></tr>
@@ -1297,7 +1357,7 @@
             <tr><td>Decisiones sin responder a tiempo</td><td><b>${st.timeouts}</b></td></tr>
             <tr><td>Carga de suministros (cajas promedio sin sobrecarga · sobrecargas)</td><td><b>${st.bartAjustado} · ${st.bartExplosiones}</b></td></tr>
             <tr><td>Bienestar final de pasajeros</td><td><b>${T.sub.bienestar} %</b></td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div>
       </div>
       <details style="margin-top:10px"><summary class="small"><b>¿Con qué marco científico se evalúa cada criterio?</b></summary>
         <ul class="small">${Object.entries(CRITERIOS_TEL).map(([k, c]) => `<li><b>${c.nombre}:</b> ${c.marco}.</li>`).join("")}
@@ -1379,7 +1439,7 @@
         En los desafíos destacaste en <b>${aptTop.map((k) => D.APTITUDES[k].nombre.toLowerCase()).join("</b> y <b>")}</b>, y frente a situaciones reales sueles mostrar
         <b>${compTop.map((k) => D.COMPETENCIAS[k].corto.toLowerCase()).join("</b>, <b>")}</b>. Para tu vida profesional valoras especialmente
         <b>${valTop.map((k) => D.VALORES[k].nombre.toLowerCase()).join("</b>, <b>")}</b>.
-        En la expedición actuaste con un estilo <b>${D.TENDENCIAS_ESTILO[S.estilo.principal].estilo}</b> (${D.TENDENCIAS_ESTILO[S.estilo.principal].eje.toLowerCase()}), y como operador(a) del teleférico obtuviste <b>${S.teleferico.general}/100</b>, con propensión al riesgo <b>${S.teleferico.propLabel.toLowerCase()}</b>.
+        En la expedición actuaste con un estilo <b>${D.TENDENCIAS_ESTILO[S.estilo.principal].estilo}</b> (${D.TENDENCIAS_ESTILO[S.estilo.principal].eje.toLowerCase()}), que en el modelo DISC corresponde al perfil <b>${discDe(S.estilo).codigo} · ${esc(discDe(S.estilo).combo.n.toLowerCase())}</b>, y como operador(a) del teleférico obtuviste <b>${S.teleferico.general}/100</b>, con propensión al riesgo <b>${S.teleferico.propLabel.toLowerCase()}</b>.
         ${p.materias.length ? `Tus materias favoritas (${p.materias.map(esc).join(", ")}) ` : "Tus gustos "}son pistas que vale la pena seguir.</p>
       </div>
 
@@ -1495,6 +1555,7 @@
       perfil: S.perfil, xp: S.xp, rango: rango(S.xp).n, codigo: hollandCode(),
       intereses: S.intereses, aptitudes: S.aptitudes, competencias: S.competencias.scores,
       valores: S.valores.scores, valoresOrden: S.valores.orden, mitos: S.mitos, estilo: S.estilo, teleferico: S.teleferico,
+      disc: (() => { const ih = discHolland(S.estilo), ds = discDe(S.estilo); return ds ? { codigo: ds.codigo, perfil: ds.combo.n, scores: ds.scores, coherenciaHolland: ih ? ih.nivel : null } : null; })(),
       carreras: top.slice(0, 6).map((c) => ({ n: c.n, afinidad: c.score })),
       plan: S.plan ? { sprint: S.plan.sprint, metasLogradas: S.plan.cerradas } : null
     };
@@ -1576,19 +1637,19 @@
         </div>
         <div class="card"><h3>Competencias blandas promedio</h3>${bars(compAvg, D.COMPETENCIAS, () => "#7a5af5")}
           <p class="small" style="margin-top:10px">💡 Sugerencia de taller grupal: trabajar <b>${low.join("</b> y <b>")}</b>.</p></div>
-        <div class="card"><h3>Estilos de comportamiento</h3>
-          <div class="bars">${TK.map((k) => [k, GRUPO.filter((g) => g.estilo && g.estilo.principal === k).length]).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="bar-row"><span>${D.TENDENCIAS_ESTILO[k].estilo}</span><div class="bar"><span style="width:${(v / GRUPO.length) * 100}%;background:${D.TENDENCIAS_ESTILO[k].color}"></span></div><span>${v}</span></div>`).join("")}</div>
+        <div class="card"><h3>Estilos de comportamiento (DISC)</h3>
+          <div class="bars">${TK.map((k) => [k, GRUPO.filter((g) => g.estilo && g.estilo.principal === k).length]).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="bar-row"><span>${LETRA_DISC[k]} · ${D.TENDENCIAS_ESTILO[k].estilo}</span><div class="bar"><span style="width:${(v / GRUPO.length) * 100}%;background:${D.TENDENCIAS_ESTILO[k].color}"></span></div><span>${v}</span></div>`).join("")}</div>
           <p class="small" style="margin-top:10px">⚠️ Perfiles con confianza baja (revisar en entrevista): <b>${GRUPO.filter((g) => g.estilo && g.estilo.confianza === "Baja").length}</b></p></div>
       </div>
       <div class="card" style="margin-top:16px">
         <div class="row" style="justify-content:space-between"><h3 style="margin:0">Estudiantes</h3><button class="btn sm" id="csv">⬇️ Descargar CSV</button></div>
         <div class="table-wrap" style="margin-top:10px"><table>
-          <thead><tr><th>Nombre</th><th>Edad</th><th>Año</th><th>Código</th><th>Habilidad top</th><th>Competencia top</th><th>Valor #1</th><th>Estilo</th><th>Confianza</th><th>Teleférico</th><th>Ruta #1</th></tr></thead>
+          <thead><tr><th>Nombre</th><th>Edad</th><th>Año</th><th>Código</th><th>Habilidad top</th><th>Competencia top</th><th>Valor #1</th><th>Estilo</th><th>DISC</th><th>Confianza</th><th>Teleférico</th><th>Ruta #1</th></tr></thead>
           <tbody>${GRUPO.map((g) => { const r = filaGrupo(g); return `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`; }).join("")}</tbody>
         </table></div>
       </div>`;
     $("#csv").addEventListener("click", () => {
-      const head = ["Nombre", "Edad", "Año", "Código Holland", "Habilidad top", "Competencia top", "Valor #1", "Estilo", "Confianza del estilo", "Teleférico (puntaje)", "Ruta #1", "Afinidad"];
+      const head = ["Nombre", "Edad", "Año", "Código Holland", "Habilidad top", "Competencia top", "Valor #1", "Estilo", "Perfil DISC", "Confianza del estilo", "Teleférico (puntaje)", "Ruta #1", "Afinidad"];
       const rows = GRUPO.map((g) => filaGrupo(g).concat([(g.carreras && g.carreras[0] && g.carreras[0].afinidad) || ""]));
       const csv = [head].concat(rows).map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n");
       download("navigo-grupo.csv", "﻿" + csv, "text/csv;charset=utf-8");
@@ -1600,6 +1661,7 @@
     return [p.nombre || "—", p.edad || "—", p.anio || "—", g.codigo || "—", top(g.aptitudes, D.APTITUDES), top(g.competencias, D.COMPETENCIAS),
       g.valoresOrden && D.VALORES[g.valoresOrden[0]] ? D.VALORES[g.valoresOrden[0]].nombre : "—",
       g.estilo && D.TENDENCIAS_ESTILO[g.estilo.principal] ? D.TENDENCIAS_ESTILO[g.estilo.principal].estilo : "—",
+      (() => { const ds = g.estilo && g.estilo.secundario ? discDe(g.estilo) : null; return ds ? `${ds.codigo} · ${ds.combo.n}` : "—"; })(),
       (g.estilo && g.estilo.confianza) || "—",
       g.teleferico ? `${g.teleferico.general} ${"★".repeat(g.teleferico.estrellas)}` : "—",
       (g.carreras && g.carreras[0] && g.carreras[0].n) || "—"];
@@ -1622,6 +1684,7 @@
         <div class="card"><b>⚡ Comportamientos — competencias genéricas</b><p class="small">Ocho situaciones de juicio situacional revelan habilidades blandas tomadas del Manual Descriptivo de Competencias Genéricas (Gaceta Oficial N.º 38.924), que la tesis de Carmona (ULA, 2022) propone para la selección del talento humano por competencias.</p></div>
         <div class="card"><b>💎 Valores — comparación por pares</b><p class="small">Dieciséis duelos entre ocho valores laborales producen un orden de prioridades personal, insumo clave para el proyecto de vida.</p></div>
         <div class="card"><b>🏕️ Estilo de comportamiento — evaluación basada en juego</b><p class="small">Una misión de rescate en el tepuy Roraima registra decisiones, tiempos, riesgo asumido, reparto de recursos, consulta de información y persistencia ante el error. Se interpreta con un modelo de dos ejes —ritmo (acelerado/pausado) y foco (tareas/personas)— de la tradición de los estilos sociales (Merrill y Reid), que da cuatro estilos: Pionero, Inspirador, Guardián y Estratega. Incluye un índice de confianza del perfil.</p></div>
+        <div class="card"><b>🧩 Perfil DISC + Holland</b><p class="small">Los mismos dos ejes se interpretan con el modelo DISC de William M. Marston (1928): <b>D</b>ominancia (Pionero), <b>I</b>nfluencia (Inspirador), E<b>s</b>tabilidad (Guardián) y <b>C</b>umplimiento (Estratega). El perfil combina el estilo principal y el secundario (p. ej., «Di · Impulsor persuasivo») y se cruza con el código RIASEC de Holland para medir la coherencia entre lo que te interesa y cómo actúas. DISC describe comportamiento observable: es una guía para comunicarse mejor, no un diagnóstico clínico ni una etiqueta.</p></div>
       </div>
       <div class="card" style="margin-top:16px"><b>🚡 Fase final: operador del Teleférico Mukumbarí</b><p class="small">Videojuego en tiempo real con 4 tramos, de Barinitas a Pico Espejo. El estudiante controla la velocidad frente a ráfagas de viento, responde a la radio de las estaciones, informa a los pasajeros y toma 4 decisiones críticas con tiempo límite. Evalúa toma de decisiones, análisis, gestión del riesgo, trabajo en equipo, liderazgo y habilidades socioemocionales, y entrega una «licencia de operador» al superar la prueba.</p></div>
 
@@ -1636,7 +1699,8 @@
           <tr><td>Memoria de trabajo visoespacial</td><td>Paradigma de bloques de Corsi</td><td>Cruce del río (Roraima)</td></tr>
           <tr><td>Competencias blandas</td><td>Pruebas de juicio situacional (SJT) + competencias genéricas de la G.O. 38.924 + marco socioemocional CASEL</td><td>Catatumbo</td></tr>
           <tr><td>Valores de trabajo</td><td>Valores laborales de Super y teoría de valores humanos de Schwartz; comparación por pares (Thurstone)</td><td>Salto Ángel</td></tr>
-          <tr><td>Estilo de comportamiento</td><td>Estilos sociales de Merrill y Reid (ejes de asertividad y sensibilidad)</td><td>Tepuy Roraima</td></tr>
+          <tr><td>Estilo de comportamiento</td><td>Modelo DISC de Marston (1928) y estilos sociales de Merrill y Reid (ejes de ritmo/asertividad y foco/sensibilidad)</td><td>Tepuy Roraima</td></tr>
+          <tr><td>Coherencia intereses–comportamiento</td><td>Cruce del código RIASEC de Holland con el perfil DISC (afinidades D–Emprendedor/Realista, I–Social/Emprendedor/Artístico, S–Social/Convencional, C–Investigador/Convencional/Realista)</td><td>Roraima y carta de navegación</td></tr>
           <tr><td>Evaluación mediante juego</td><td>Evidence-Centered Design (Mislevy) y evaluación encubierta (Shute): cada acción en el juego es una evidencia de una competencia</td><td>Roraima y teleférico</td></tr>
           <tr><td>Decisiones, liderazgo y cooperación bajo presión</td><td>NOTECHS / Crew Resource Management (habilidades no técnicas de operadores en aviación europea)</td><td>Teleférico</td></tr>
           <tr><td>Análisis de la situación</td><td>Modelo de conciencia situacional de Endsley (1995): percepción, comprensión y proyección</td><td>Teleférico (ráfagas y datos)</td></tr>
@@ -1658,6 +1722,8 @@
         <li>Salinas, M. (2023). <i>Aventúrate: la ruta vocacional. Diseño de interfaz de una aplicación de orientación vocacional aplicando elementos de gamificación.</i> Santiago de Chile.</li>
         <li>República Bolivariana de Venezuela (2008). Gaceta Oficial N.º 38.924: Manual Descriptivo de Competencias Genéricas.</li>
         <li>Holland, J. L. (1997). <i>Making Vocational Choices.</i> PAR.</li>
+        <li>Marston, W. M. (1928). <i>Emotions of Normal People.</i> Kegan Paul.</li>
+        <li>Merrill, D. W. y Reid, R. H. (1981). <i>Personal Styles and Effective Performance.</i> Chilton.</li>
         <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/" target="_blank" rel="noopener">World Economic Forum (2025). Future of Jobs Report 2025.</a></li>
         <li><a href="https://redined.educacion.gob.es/xmlui/handle/11162/257563" target="_blank" rel="noopener">Gamificación como herramienta para promover la madurez vocacional en estudiantes de bachillerato (REDINED).</a></li>
       </ul></div>`;
