@@ -1,6 +1,6 @@
 # Informe: Navigo, orientación vocacional gamificada para bachillerato en Venezuela
 
-**Fecha:** 13 de noviembre de 2026
+**Fecha:** 13 de noviembre de 2026 · actualizado el 29 de noviembre de 2026 (catálogo nacional, fase del teleférico, modelo DISC + Holland y marco científico)
 **Ámbito:** liceos públicos y privados del estado Mérida, Venezuela
 **Producto:** prototipo web interactivo «Navigo, la ruta de tu talento» (carpeta `navigo/`)
 
@@ -35,9 +35,10 @@ Navigo es una ruta de juego por paisajes venezolanos. Cada estación capta una d
 | 2 | Médanos de Coro | Habilidades | 5 minijuegos: memoria, lógica, verbal, cálculo y creatividad (usos de una tapara) | Desafíos de Aventúrate; pruebas de aptitud |
 | 3 | Relámpago del Catatumbo | Comportamientos y habilidades blandas | 8 situaciones de juicio situacional (liceo y comunidad) | Competencias genéricas de la G.O. 38.924 (Carmona, 2022) |
 | 4 | Salto Ángel, Canaima | Valores | 16 duelos por pares entre 8 valores laborales | Jerarquía de valores laborales |
-| 5 | Tepuy Roraima | Estilo de comportamiento | Misión de rescate de 10 escenas con métricas implícitas | Evaluación basada en juego; modelo de dos ejes ritmo × foco (estilos sociales, Merrill y Reid) |
-| 6 | Archipiélago Los Roques | Información del mundo laboral | Tendencias, reto «¿Mito o realidad?» y explorador de carreras | WEF 2025; contexto venezolano |
-| 7 | Pico Bolívar | Integración | Carta de navegación con perfil, afinidad con 38 carreras y oficios y un plan en *sprints* | Proyecto de vida y metodología ágil |
+| 5 | Tepuy Roraima | Estilo de comportamiento | Misión de rescate de 10 escenas con métricas implícitas | Evaluación basada en juego; modelo DISC (Marston) y estilos sociales (Merrill y Reid), cruzados con Holland |
+| 6 | Archipiélago Los Roques | Información del mundo laboral | Tendencias, reto «¿Mito o realidad?» y explorador del catálogo nacional de 123 carreras | WEF 2025; contexto venezolano |
+| 7 | Teleférico Mukumbarí | Decisiones, análisis, riesgo, equipo, liderazgo y habilidades blandas | Videojuego en tiempo real: operar la cabina en 4 tramos hasta 4.765 m | NOTECHS/CRM, conciencia situacional de Endsley, BART, CASEL |
+| 8 | Pico Bolívar | Integración | Carta de navegación con perfil, afinidad con 123 carreras y un plan en *sprints* | Proyecto de vida (Savickas) y metodología ágil |
 
 ### 4.1 Expedición al tepuy: evaluación del estilo basada en juego
 
@@ -66,9 +67,47 @@ Esta estación capta **cómo actúa** el estudiante, además de lo que dice pref
 - Cinco indicadores de 0 a 100: tolerancia al riesgo, cooperación, previsión, búsqueda de información y persistencia, además del ritmo en segundos.
 - Un **índice de confianza** (alta, media o baja). Baja cuando la mitad o más de las decisiones se tomaron en menos de 2,5 s o cuando las dos tendencias principales difieren en menos de 5 puntos. En el panel del orientador esos casos aparecen señalados para revisarlos en la entrevista.
 
-**Integración.** El estilo se traduce a una afinidad con las letras RIASEC: Acción con R, Precisión con I, Conexión con A, Conexión y Calma con S, Acción y Conexión con E, y Precisión y Calma con C. Pesa el 7 % en la afinidad con cada carrera.
+**Lectura DISC.** Los dos ejes coinciden con los del modelo DISC de Marston (1928), por lo que cada tendencia se interpreta también como una dimensión DISC: Acción = **D**ominancia, Conexión = **I**nfluencia, Calma = E**s**tabilidad y Precisión = **C**umplimiento. El estudiante recibe su código DISC (letra principal en mayúscula y secundaria en minúscula, p. ej. «Is»), el nombre de su combinación (Impulsor persuasivo, Ejecutor constante, Resolutor exigente, Consejero cercano, Comunicador analítico o Especialista confiable), la intensidad de las cuatro dimensiones, los ambientes donde se sentiría cómodo y cómo comunicarse con él.
+
+**Lectura integrada Holland + DISC.** El código RIASEC se compara con el perfil DISC usando afinidades orientativas (D con E y R; I con S, E y A; S con S y C; C con I, C y R). Las tres letras del código pesan 3, 2 y 1; una letra afín al estilo principal suma el doble de su peso y una afín solo al secundario suma su peso. Con 6 puntos o más la coherencia es alta, de 3 a 5 media y con menos de 3 baja. Una coherencia baja no se interpreta como error, sino como tema para la entrevista con el orientador. DISC describe comportamiento observable: es una guía de comunicación, no un diagnóstico clínico.
+
+**Integración en la afinidad.** El estilo se traduce a una afinidad con las letras RIASEC: Acción con R, Precisión con I, Conexión con A, Conexión y Calma con S, Acción y Conexión con E, y Precisión y Calma con C. Pesa el 7 % en la afinidad con cada carrera.
 
 **Cautelas.** La literatura sobre evaluaciones basadas en juego indica que mejoran la experiencia del participante, pero su validez predictiva es modesta y depende del modelo que las sustenta (Ramos-Villagrasa y Fernández-del-Río, 2023). Por eso el estilo es un insumo de conversación con poco peso en la recomendación, y su confiabilidad (test-retest) debe estudiarse en el piloto.
+
+### 4.2 Fase final: operador del Teleférico Mukumbarí
+
+La última fase es un videojuego en tiempo real que evalúa **cómo actúa el estudiante bajo presión**. Recorre el teleférico más alto del mundo en 4 tramos, de Barinitas (1.577 m) a Pico Espejo (4.765 m).
+
+1. **Carga de suministros.** En 8 envíos sube cajas a una cabina con un límite de peso oculto (de 1 a 12). Es una tarea análoga al *Balloon Analogue Risk Task* (BART, Lejuez et al., 2002) y mide la propensión conductual al riesgo.
+2. **Operación de la cabina.** Controla la velocidad con física de balanceo frente a ráfagas anunciadas, responde a la radio de las estaciones, informa a los pasajeros y toma 4 decisiones críticas con tiempo límite (viento, una pasajera con soroche, una vibración en la polea y una tormenta eléctrica). Puede consultar datos antes de decidir. Si el balanceo llega al máximo, hay parada de emergencia; tras dos paradas se activa un modo asistido para que todos puedan terminar.
+
+| Criterio | Marco de referencia | Evidencias |
+|---|---|---|
+| Toma de decisiones | NOTECHS | Calidad de las 4 decisiones y respuesta a tiempo |
+| Análisis | Conciencia situacional de Endsley (percepción, comprensión, proyección) | Reacción a las ráfagas, consulta de datos, frenado anticipado |
+| Gestión del riesgo | Seguridad operacional | Paradas de emergencia, decisiones riesgosas, velocidad en ráfagas |
+| Trabajo en equipo | NOTECHS / Crew Resource Management | Radio respondida y decisiones coordinadas con el equipo |
+| Liderazgo | NOTECHS | Decisiones que asumen la coordinación y decidir a tiempo |
+| Habilidades socioemocionales | CASEL | Avisos a pasajeros, bienestar final y autorregulación |
+
+Al superar la prueba recibe una **licencia de operador** con estrellas, los 6 puntajes, su propensión al riesgo (prudente, equilibrada o audaz) y la tabla de evidencias registradas.
+
+### 4.3 Marco científico de los análisis
+
+| Qué se analiza | Teoría o método de referencia |
+|---|---|
+| Intereses vocacionales | RIASEC de Holland (1997); base del O*NET Interest Profiler |
+| Aptitudes cognitivas | Modelo CHC (Cattell-Horn-Carroll) |
+| Creatividad | Pensamiento divergente: usos alternativos de Guilford |
+| Memoria visoespacial | Bloques de Corsi |
+| Competencias blandas | Juicio situacional (SJT), G.O. 38.924 y marco CASEL |
+| Valores de trabajo | Super y Schwartz; comparación por pares de Thurstone |
+| Estilo de comportamiento | DISC de Marston (1928) y estilos sociales de Merrill y Reid |
+| Coherencia intereses–comportamiento | Cruce del código RIASEC con el perfil DISC |
+| Evaluación mediante juego | Evidence-Centered Design (Mislevy) y evaluación encubierta (Shute) |
+| Decisiones y trabajo bajo presión | NOTECHS / CRM; conciencia situacional de Endsley; BART |
+| Proyecto de vida | Construcción de carrera de Savickas; Scrum y Kanban |
 
 **Mecánicas de juego:** experiencia (XP), rangos náuticos (de Grumete a Almirante), insignias, desbloqueo progresivo de estaciones, retroalimentación inmediata, retos con tiempo, confeti y celebraciones, y compañeros de viaje de la fauna venezolana.
 
@@ -82,7 +121,7 @@ Esta estación capta **cómo actúa** el estudiante, además de lo que dice pref
 
 ## 5. Oportunidades profesionales incluidas
 
-El catálogo tiene 38 carreras y oficios clasificados como **emergentes**, **consolidados** u **oficios técnicos**. Entre los emergentes están ciencia de datos, ciberseguridad, desarrollo de software, energías renovables, ingeniería ambiental, agroindustria, marketing digital, producción audiovisual y logística. Entre los consolidados, que tienen fuerte presencia en Mérida, están medicina, enfermería, educación, derecho, administración y turismo de montaña. Los oficios técnicos (electricidad, mecánica, refrigeración) se forman en el INCES.
+El catálogo nacional tiene **123 carreras** de universidades e institutos venezolanos, organizadas en 9 áreas: ciencias de la salud; ingeniería, arquitectura y tecnología; ciencias básicas; agro y ambiente; ciencias económicas y administrativas; ciencias sociales y jurídicas; educación; humanidades, artes y diseño; y seguridad, defensa y gestión de riesgos. Cada carrera indica las universidades (29 instituciones) y los estados donde se estudia, y el explorador permite buscar por nombre y filtrar por área y estado. Las carreras se clasifican como **emergentes**, **consolidadas** u **oficios técnicos**. Entre las emergentes están ciencia de datos, ciberseguridad, desarrollo de software, energías renovables, ingeniería ambiental, agroindustria, marketing digital, producción audiovisual y logística. Entre los consolidados, que tienen fuerte presencia en Mérida, están medicina, enfermería, educación, derecho, administración y turismo de montaña. Los oficios técnicos (electricidad, mecánica, refrigeración) se forman en el INCES.
 
 Las instituciones de referencia son la Universidad de Los Andes (ULA), la UPT de Mérida «Kléber Ramírez» (programas nacionales de formación), la UNEFA, la UPEL y el INCES. *La oferta académica cambia: hay que validarla cada año con las universidades y con el Sistema Nacional de Ingreso (OPSU).*
 
@@ -115,5 +154,10 @@ Los minijuegos y las escalas son **instrumentos de exploración, no tests psicom
 - [Gamificación como herramientas para promover la madurez vocacional en estudiantes de bachillerato (REDINED)](https://redined.educacion.gob.es/xmlui/handle/11162/257563).
 - [El Diario (2025): bachilleres y carreras largas](https://eldiario.com/2025/07/23/bachilleres-egresados-escuelas-privadas-estudiar-carreras-largas/); [Diario de Los Andes: estudio UCAB](https://diariodelosandes.com/disminuye-el-numero-de-estudiantes-que-planea-emigrar-despues-de-graduarse-segun-estudio-de-la-ucab); [El Diario (2026): profesionales que cambian a oficios](https://eldiario.com/2026/04/20/cambio-carrera-profesionales-oficios-bajos-salarios/).
 - Ramos-Villagrasa, P. J. y Fernández-del-Río, E. (2023). [Predictive validity, applicant reactions, and influence of personal characteristics of a gamefully designed assessment](https://journals.copmadrid.org/jwop/art/jwop2023a18). *Journal of Work and Organizational Psychology, 39*(3), 169-178.
+- Marston, W. M. (1928). *Emotions of Normal People.* Kegan Paul.
+- Endsley, M. R. (1995). Toward a theory of situation awareness in dynamic systems. *Human Factors, 37*(1), 32-64.
+- Lejuez, C. W. et al. (2002). Evaluation of a behavioral measure of risk taking: the Balloon Analogue Risk Task (BART). *Journal of Experimental Psychology: Applied, 8*(2), 75-84.
+- Flin, R. et al. (2003). Development of the NOTECHS system for assessing pilots' CRM skills. *Human Factors and Aerospace Safety, 3*(2), 95-117.
+- Savickas, M. L. (2005). The theory and practice of career construction. En *Career Development and Counseling.* Wiley.
 - Merrill, D. W. y Reid, R. H. (1981). *Personal Styles & Effective Performance.* Chilton.
 - Holland, J. L. (1997). *Making Vocational Choices.* PAR.

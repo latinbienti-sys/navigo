@@ -1,8 +1,8 @@
 # Guía de usuario de Navigo
 
-Navigo es un juego de orientación vocacional para estudiantes de bachillerato. Al recorrer una ruta por paisajes de Venezuela, el estudiante descubre sus **intereses, habilidades, competencias blandas, valores y estilo de comportamiento**, y los relaciona con 38 carreras y oficios.
+Navigo es un juego de orientación vocacional para estudiantes de bachillerato. Al recorrer una ruta por paisajes de Venezuela, el estudiante descubre sus **intereses, habilidades, competencias blandas, valores y estilo de comportamiento**, y los relaciona con **123 carreras** de universidades e institutos de Venezuela. La ruta termina con un videojuego en tiempo real: operar la cabina del Teleférico Mukumbarí.
 
-- **Duración:** de 35 a 45 minutos. Se puede pausar en cualquier momento y continuar después en el mismo dispositivo.
+- **Duración:** de 50 a 60 minutos. Se puede pausar en cualquier momento y continuar después en el mismo dispositivo.
 - **Equipo:** un teléfono, tablet o computadora con navegador (Chrome, Edge, Firefox o Safari). Solo hace falta internet para abrir la página.
 - **Privacidad:** no hay cuentas ni servidor. Los datos quedan **solo en el navegador** del dispositivo donde se juega.
 
@@ -20,7 +20,7 @@ Navigo es un juego de orientación vocacional para estudiantes de bachillerato. 
 > Puedes editar estos datos cuando quieras con el botón **✏️ Mi bitácora** del mapa.
 
 ### 2. El mapa
-El mapa muestra 7 estaciones que se **desbloquean en orden**. La estación que te toca late, y las completadas llevan ✓. Arriba ves tu **rango** y tu barra de **XP**.
+El mapa muestra 8 estaciones que se **desbloquean en orden**. La estación que te toca late, y las completadas llevan ✓. Arriba ves tu **rango** y tu barra de **XP**.
 
 | Rango | XP necesarios |
 |---|---|
@@ -60,10 +60,24 @@ Coordinas el rescate de unos científicos en una misión de 10 escenas:
 
 Tómate tu tiempo y lee bien. Responder demasiado rápido baja la **confianza** de tu resultado.
 
-**🏝️ 6. Los Roques: Puerto del futuro** (5 min)
-Lee las tendencias del mundo laboral y juega **«¿Mito o realidad?»** (6 preguntas). Abajo está el **explorador de carreras**, con filtros por tipo de interés y por tipo de carrera (emergente, consolidada u oficio).
+Al terminar ves tu estilo, tu **perfil DISC** (por ejemplo, «Is · Consejero cercano») y una **lectura integrada Holland + DISC** que compara lo que te interesa con tu forma de actuar.
 
-**🧭 7. Pico Bolívar: Tu carta de navegación**
+**🏝️ 6. Los Roques: Puerto del futuro** (5 min)
+Lee las tendencias del mundo laboral y juega **«¿Mito o realidad?»** (6 preguntas). Abajo está el **explorador de carreras** con las 123 carreras del catálogo nacional. Puedes buscar por nombre y filtrar por **área** (salud, ingeniería, educación, etc.), **estado** donde se estudia, tipo de interés y tipo de carrera (emergente, consolidada u oficio). Cada carrera indica en qué universidades se estudia.
+
+**🚡 7. Teleférico Mukumbarí: Operador del teleférico** (6 a 8 min)
+Es la fase final y se juega como un videojuego. Tiene dos partes:
+1. **Carga de suministros:** en 8 envíos subes cajas a la cabina de carga (+5 puntos cada una). Cada cabina tiene un límite de peso oculto: si lo superas, pierdes los puntos de ese envío. Tú decides cuándo pulsar **✅ Despachar**.
+2. **Operar la cabina** en 4 tramos, de Barinitas (1.577 m) a Pico Espejo (4.765 m):
+   - **▲ Acelerar** y **▼ Frenar** (teclas ↑ ↓ o W S). Mantén la velocidad para avanzar, pero frena cuando aparezca el aviso de **ráfaga**: la cabina se balancea más con viento y velocidad.
+   - **📢 Avisar** (tecla A) informa a los pasajeros y mejora su bienestar.
+   - **📻 Radio** (tecla R) responde a las llamadas de las estaciones; tienes 6 segundos.
+   - A mitad de cada tramo aparece una **decisión crítica con tiempo límite** (viento, una pasajera con soroche, una falla en la polea, una tormenta). Puedes pulsar **🔍 Ver datos** antes de decidir.
+   - Si el balanceo llega al máximo, hay **parada de emergencia** y el tramo se reinicia. Después de 2 paradas se activa un modo asistido.
+
+Al llegar a Pico Espejo recibes tu **licencia de operador**, con estrellas, 6 puntajes y tu propensión al riesgo.
+
+**🧭 8. Pico Bolívar: Tu carta de navegación**
 Es tu resultado final. Te explicamos cómo leerla en la Parte 3.
 
 ### 4. Tu plan de vida en sprints
@@ -89,7 +103,7 @@ Al final de la carta hay un tablero con tres columnas: **Por hacer, Haciendo y H
 3. Explica al grupo que **no es un examen** y que los resultados son una guía para conversar.
 
 ### Durante la sesión
-- Una sesión de 45 minutos alcanza para toda la ruta. También se puede repartir en dos sesiones, haciendo las estaciones 1 a 4 en la primera y de la 5 en adelante en la segunda.
+- La ruta completa toma unos 60 minutos. Lo recomendable es repartirla en dos sesiones: las estaciones 1 a 4 en la primera y de la 5 en adelante (incluido el teleférico) en la segunda.
 - Al terminar, pide a cada estudiante que pulse **📤 Exportar** y te envíe el archivo `.json` por correo, WhatsApp, pendrive o Drive.
 
 ### En el panel del orientador
@@ -98,8 +112,8 @@ Al final de la carta hay un tablero con tres columnas: **Por hacer, Haciendo y H
 3. Verás:
    - los **intereses dominantes** del grupo;
    - las **competencias blandas promedio**, con una sugerencia de taller para las más bajas;
-   - los **estilos de comportamiento** y cuántos perfiles tienen **confianza baja**;
-   - una **tabla por estudiante** con su código Holland, su habilidad, competencia y valor principales, su estilo, la confianza del perfil y la ruta #1.
+   - los **estilos de comportamiento (DISC)** y cuántos perfiles tienen **confianza baja**;
+   - una **tabla por estudiante** con su código Holland, su habilidad, competencia y valor principales, su estilo, su **perfil DISC**, la confianza del perfil, su puntaje en el **teleférico** y la ruta #1.
 4. Con **⬇️ Descargar CSV** obtienes la tabla para abrirla en Excel.
 
 > Usa **Cargar grupo de ejemplo** para conocer el panel sin datos reales. Los archivos se procesan solo en tu navegador y no se envía nada a internet. La tabla del panel no se guarda: si recargas la página, hay que volver a cargar los archivos.
@@ -107,6 +121,8 @@ Al final de la carta hay un tablero con tres columnas: **Por hacer, Haciendo y H
 ### En la entrevista individual
 Usa la sección **🗣️ Para conversar con tu orientador(a)** de la carta del estudiante. Revisa con especial cuidado:
 - los perfiles con **confianza baja**: pudo responder demasiado rápido o tener un perfil muy mixto;
+- la **coherencia Holland + DISC**: si es baja, conversa si sus intereses y su forma de actuar apuntan a lugares distintos;
+- la **licencia del teleférico**: qué hizo bajo presión comparado con lo que dijo en las situaciones del Catatumbo;
 - las coincidencias y contradicciones entre sus intereses y sus habilidades;
 - si sus valores principales se pueden cumplir en las carreras sugeridas.
 
@@ -181,8 +197,45 @@ Todos los puntajes se limitan al rango de 0 a 100.
   - las dos tendencias principales están a menos de 5 puntos de diferencia.
 - **Alta** si no hay alertas, **Media** si hay una y **Baja** si hay dos.
 
-### 3.6 Afinidad con carreras
-Cada una de las 38 carreras u oficios tiene un **código Holland** (por ejemplo, Medicina = ISR), **2 habilidades**, **2 competencias** y **2 valores** asociados.
+### 3.6 Perfil DISC y lectura integrada con Holland
+El modelo DISC de William M. Marston (1928) usa los mismos dos ejes que la Expedición, así que cada tendencia equivale a una dimensión DISC:
+
+| DISC | Tendencia en Navigo | Qué describe |
+|---|---|---|
+| **D** Dominancia | Acción (Pionero) | Directo, resolutivo y orientado a resultados |
+| **I** Influencia | Conexión (Inspirador) | Sociable, persuasivo y entusiasta |
+| **S** Estabilidad | Calma (Guardián) | Paciente, cooperador y constante |
+| **C** Cumplimiento | Precisión (Estratega) | Analítico, metódico y detallista |
+
+- La **intensidad D, I, S y C** es el mismo porcentaje de cada tendencia (suman 100 %).
+- El **código DISC** se escribe con la letra principal en mayúscula y la secundaria en minúscula: por ejemplo, **Is**.
+- Cada par de letras tiene un nombre: DI = Impulsor persuasivo, DS = Ejecutor constante, DC = Resolutor exigente, IS = Consejero cercano, IC = Comunicador analítico, SC = Especialista confiable.
+
+**Coherencia Holland + DISC.** Cada dimensión DISC tiene tipos RIASEC afines: D con E y R; I con S, E y A; S con S y C; C con I, C y R. Se revisan las 3 letras de tu código Holland, con pesos 3, 2 y 1:
+- si la letra es afín a tu estilo DISC principal, suma 2 × su peso;
+- si solo es afín al secundario, suma 1 × su peso.
+
+Con 6 puntos o más la coherencia es **Alta**, de 3 a 5 es **Media** y con menos de 3 es **Baja**. Una coherencia baja no es un problema: indica que vale la pena conversarlo.
+
+> DISC describe comportamiento observable. Es una guía para comunicarse mejor, no un diagnóstico clínico ni una etiqueta.
+
+### 3.7 Teleférico: licencia de operador
+Cada criterio va de 0 a 100:
+
+| Criterio | Marco científico | Cómo se calcula |
+|---|---|---|
+| Toma de decisiones | NOTECHS | Calidad promedio de las 4 decisiones × 80 + (1 − decisiones sin responder ÷ 4) × 20 |
+| Análisis | Conciencia situacional de Endsley | 30 % percepción (ráfagas a las que reaccionó) + 30 % comprensión (decisiones en que consultó los datos) + 40 % proyección (ráfagas en que frenó antes de que llegaran) |
+| Gestión del riesgo | Seguridad operacional | 100 − 20 por parada de emergencia − 10 por decisión riesgosa − 5 por cada ráfaga pasada a alta velocidad (máximo 4) |
+| Trabajo en equipo | NOTECHS / CRM | 50 % llamadas de radio respondidas + 50 % puntos de equipo en las decisiones |
+| Liderazgo | NOTECHS | 70 % puntos de liderazgo en las decisiones + 30 % decidir a tiempo |
+| Habilidades socioemocionales | CASEL | 30 % avisos a pasajeros + 35 % bienestar final + 35 % autorregulación (100 − 20 por decisión sin responder − 12 por parada), más bonos de las decisiones |
+
+- **Propensión al riesgo**: 50 % carga de suministros (cajas promedio en los envíos sin sobrecarga, tarea tipo BART de Lejuez, 2002) + 30 % riesgo de las decisiones + 20 % velocidad en las ráfagas. Menos de 35 = Prudente, de 35 a 64 = Equilibrada, 65 o más = Audaz.
+- **Puntaje general y estrellas:** promedio de los 6 criterios; 3 estrellas con 80 o más, 2 con 60 o más y 1 por debajo.
+
+### 3.8 Afinidad con carreras
+Cada una de las 123 carreras tiene un **código Holland** (por ejemplo, Medicina = ISR), **2 habilidades**, **2 competencias** y **2 valores** asociados.
 
 | Componente | Peso | Cálculo |
 |---|---|---|
@@ -203,9 +256,11 @@ Para el componente de estilo, cada letra del código se relaciona con unas tende
 | E | Acción + Conexión |
 | C | Precisión + Calma |
 
-La carta muestra las **6 carreras con mayor afinidad** y el resto en una lista desplegable. Cada carrera indica si es **emergente**, **consolidada** u **oficio**, y **dónde estudiarla**.
+La carta muestra las **6 carreras con mayor afinidad** y el resto en una lista desplegable. Cada carrera indica si es **emergente**, **consolidada** u **oficio**, su **área** y **dónde estudiarla**.
 
-### 3.7 Cómo leer los resultados
+El catálogo nacional reúne 123 carreras en 9 áreas (salud; ingeniería, arquitectura y tecnología; ciencias básicas; agro y ambiente; económicas y administrativas; sociales y jurídicas; educación; humanidades, artes y diseño; seguridad y gestión de riesgos) y 29 universidades e institutos, con los estados donde se ofrecen.
+
+### 3.9 Cómo leer los resultados
 - **Son tendencias, no diagnósticos.** Un 60 % de afinidad no significa «apto para esa carrera»: es una invitación a investigarla.
 - Las coincidencias pesan más que un solo dato. Si tu primera carrera aparece apoyada por tus intereses, tus habilidades y tus valores a la vez, vale la pena explorarla más.
 - Las habilidades se entrenan. Un puntaje bajo en un minijuego de un día no define tu capacidad.
@@ -225,6 +280,7 @@ La carta muestra las **6 carreras con mayor afinidad** y el resto en una lista d
 | Brújula de valores | 160 |
 | Expedición al tepuy | 180 |
 | Puerto del futuro | 180 |
+| Operador del teleférico | 220 |
 | Cada acierto en «¿Mito o realidad?» (primera vez) | 10 |
 | Carta de navegación | 100 |
 | Cada meta del plan terminada | 10 |

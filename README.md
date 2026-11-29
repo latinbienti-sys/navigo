@@ -8,7 +8,8 @@ Haz doble clic en `index.html`. No necesita servidor, instalación ni internet; 
 ## Estructura
 - `index.html`: la página y la barra superior (XP, rango, accesos a Fundamentos y al panel del orientador).
 - `css/styles.css`: el diseño, que se adapta al móvil, al modo oscuro y a la impresión.
-- `js/data.js`: todo el contenido (ítems RIASEC, minijuegos, situaciones, valores, tendencias y las 38 carreras). **Aquí se edita el contenido sin tocar la lógica.**
+- `js/data.js`: todo el contenido (ítems RIASEC, minijuegos, situaciones, valores, tendencias, modelo DISC y las carreras originales). **Aquí se edita el contenido sin tocar la lógica.**
+- `js/carreras_ve.js`: catálogo nacional de 123 carreras en 9 áreas, con 29 universidades e institutos y los estados donde se estudian.
 - `js/app.js`: la lógica del juego, el puntaje, la carta de navegación, el plan en sprints y el panel del orientador.
 
 ## Ruta del estudiante
@@ -16,8 +17,9 @@ Haz doble clic en `index.html`. No necesita servidor, instalación ni internet; 
 2. Médanos de Coro: 5 minijuegos de habilidades.
 3. Relámpago del Catatumbo: competencias blandas (G.O. 38.924).
 4. Salto Ángel: valores (duelos por pares).
-5. Tepuy Roraima: estilo de comportamiento (misión de rescate con métricas implícitas).
+5. Tepuy Roraima: estilo de comportamiento (misión de rescate con métricas implícitas), interpretado con DISC y cruzado con Holland.
 6. Los Roques: mundo laboral y reto «¿Mito o realidad?».
-7. Pico Bolívar: carta de navegación, carreras afines y plan de vida en sprints.
+7. Teleférico Mukumbarí: videojuego final como operador de la cabina (decisiones, análisis, riesgo, equipo, liderazgo y habilidades blandas).
+8. Pico Bolívar: carta de navegación, carreras afines y plan de vida en sprints.
 
 Los datos se guardan solo en el navegador (localStorage). El estudiante exporta un `.json` y el orientador lo carga en **Panel del orientador**.
