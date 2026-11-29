@@ -221,6 +221,15 @@
         </div>
         <button class="btn ghost sm" data-go="inicio">✏️ Mi bitácora</button>
       </div>
+      ${(() => {
+        const ds = S.estilo && S.estilo.secundario ? discDe(S.estilo) : null;
+        if (!ds) return `<div class="card" style="margin-bottom:14px;border-left:5px solid #c27c0e"><b>🆕 Nuevo:</b> <span class="small">al completar la Expedición al tepuy descubrirás tu <b>perfil DISC</b> y cómo encaja con tu <b>código Holland</b>.</span></div>`;
+        const dp = D.DISC.dim[ds.p];
+        return `<div class="card row" style="margin-bottom:14px;border-left:5px solid ${dp.color};justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div><b>🆕 Tu perfil DISC:</b> <span class="code" style="font-size:1.3rem;color:${dp.color}">${ds.codigo} · ${esc(ds.combo.n)}</span>
+          <div class="small muted">Comparado con tus intereses Holland${S.intereses ? ` (${hollandCode()})` : ""}.</div></div>
+          <button class="btn sm" data-go="perfil">Ver mi perfil DISC + Holland →</button></div>`;
+      })()}
       <div class="map-wrap">
         <div class="map" role="group" aria-label="Mapa de la ruta Navigo">
           <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -828,6 +837,11 @@
       </div>
       <p class="small muted">Confianza del perfil: <b>${E.confianza}</b>${E.alertas.length ? " — " + E.alertas.map(esc).join(" ") : ". Tus respuestas fueron consistentes y pausadas."}</p>`;
   }
+  VIEWS.perfil = function () {
+    if (!S.estilo || !S.estilo.shares) return go("mapa");
+    app.innerHTML = `${backBtn()}<div class="card"><h2 style="margin-top:0">🧩 Tu perfil de comportamiento: DISC + Holland</h2>${estiloHtml()}
+      <p class="muted small">DISC describe <b>tendencias</b> de comportamiento observable (Marston, 1928). Es una guía para conocerte y comunicarte mejor, no una etiqueta.</p></div>`;
+  };
   function resultadoEstilo() {
     finishStation("expedicion", estiloHtml() + `<p class="muted small">El estilo describe <b>tendencias</b> de este momento, no te encasilla: todas las personas usamos los cuatro según la situación.</p>`);
   }
