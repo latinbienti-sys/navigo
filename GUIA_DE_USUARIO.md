@@ -2,7 +2,7 @@
 
 Navigo es un juego de orientación vocacional para estudiantes de bachillerato. Al recorrer una ruta por paisajes de Venezuela, el estudiante descubre sus **intereses, habilidades, competencias blandas, valores y estilo de comportamiento**, y los relaciona con **123 carreras** de universidades e institutos de Venezuela. La ruta termina con un videojuego en tiempo real: operar la cabina del Teleférico Mukumbarí.
 
-- **Duración:** de 50 a 60 minutos. Se puede pausar en cualquier momento y continuar después en el mismo dispositivo.
+- **Duración:** de 55 a 65 minutos. Se puede pausar en cualquier momento y continuar después en el mismo dispositivo.
 - **Equipo:** un teléfono, tablet o computadora con navegador (Chrome, Edge, Firefox o Safari). Solo hace falta internet para abrir la página.
 - **Privacidad:** no hay cuentas ni servidor. Los datos quedan **solo en el navegador** del dispositivo donde se juega.
 
@@ -20,7 +20,7 @@ Navigo es un juego de orientación vocacional para estudiantes de bachillerato. 
 > Puedes editar estos datos cuando quieras con el botón **✏️ Mi bitácora** del mapa.
 
 ### 2. El mapa
-El mapa muestra 8 estaciones que se **desbloquean en orden**. La estación que te toca late, y las completadas llevan ✓. Arriba ves tu **rango** y tu barra de **XP**.
+El mapa muestra 9 estaciones que se **desbloquean en orden**. La estación que te toca late, y las completadas llevan ✓. Arriba ves tu **rango** y tu barra de **XP**.
 
 | Rango | XP necesarios |
 |---|---|
@@ -60,12 +60,19 @@ Coordinas el rescate de unos científicos en una misión de 10 escenas:
 
 Tómate tu tiempo y lee bien. Responder demasiado rápido baja la **confianza** de tu resultado.
 
-Al terminar ves tu estilo, tu **perfil DISC** (por ejemplo, «Is · Consejero cercano») y una **lectura integrada Holland + DISC** que compara lo que te interesa con tu forma de actuar.
+Al terminar ves tu estilo y una **primera lectura de tu perfil DISC**, que se completa en la estación siguiente.
 
-**🏝️ 6. Los Roques: Puerto del futuro** (5 min)
+**🔥 6. Laguna de Mucubají: Campamento de la tripulación** (4 min)
+Es el minijuego que mide tu perfil DISC de forma directa. Vives 12 momentos de un campamento en el páramo (montar las carpas, la lluvia, una discusión, el concurso…). En cada momento hay cuatro acciones:
+1. Toca la que **MÁS** harías tú (queda marcada con 👍).
+2. Luego toca la que **MENOS** harías tú.
+
+Con **↶ Deshacer** corriges la última elección. La fogata crece con cada momento. Al final ves tu **perfil DISC** (por ejemplo, «Is · Consejero cercano») y la **lectura integrada Holland + DISC**, que compara lo que te interesa con tu forma de actuar.
+
+**🏝️ 7. Los Roques: Puerto del futuro** (5 min)
 Lee las tendencias del mundo laboral y juega **«¿Mito o realidad?»** (6 preguntas). Abajo está el **explorador de carreras** con las 123 carreras del catálogo nacional. Puedes buscar por nombre y filtrar por **área** (salud, ingeniería, educación, etc.), **estado** donde se estudia, tipo de interés y tipo de carrera (emergente, consolidada u oficio). Cada carrera indica en qué universidades se estudia.
 
-**🚡 7. Teleférico Mukumbarí: Operador del teleférico** (6 a 8 min)
+**🚡 8. Teleférico Mukumbarí: Operador del teleférico** (6 a 8 min)
 Es la fase final y se juega como un videojuego. Tiene dos partes:
 1. **Carga de suministros:** en 8 envíos subes cajas a la cabina de carga (+5 puntos cada una). Cada cabina tiene un límite de peso oculto: si lo superas, pierdes los puntos de ese envío. Tú decides cuándo pulsar **✅ Despachar**.
 2. **Operar la cabina** en 4 tramos, de Barinitas (1.577 m) a Pico Espejo (4.765 m):
@@ -77,7 +84,7 @@ Es la fase final y se juega como un videojuego. Tiene dos partes:
 
 Al llegar a Pico Espejo recibes tu **licencia de operador**, con estrellas, 6 puntajes y tu propensión al riesgo.
 
-**🧭 8. Pico Bolívar: Tu carta de navegación**
+**🧭 9. Pico Bolívar: Tu carta de navegación**
 Es tu resultado final. Te explicamos cómo leerla en la Parte 3.
 
 ### 4. Tu plan de vida en sprints
@@ -103,7 +110,7 @@ Al final de la carta hay un tablero con tres columnas: **Por hacer, Haciendo y H
 3. Explica al grupo que **no es un examen** y que los resultados son una guía para conversar.
 
 ### Durante la sesión
-- La ruta completa toma unos 60 minutos. Lo recomendable es repartirla en dos sesiones: las estaciones 1 a 4 en la primera y de la 5 en adelante (incluido el teleférico) en la segunda.
+- La ruta completa toma unos 60 minutos. Lo recomendable es repartirla en dos sesiones: las estaciones 1 a 4 en la primera y de la 5 en adelante (Expedición, Campamento DISC, Puerto, teleférico y carta) en la segunda.
 - Al terminar, pide a cada estudiante que pulse **📤 Exportar** y te envíe el archivo `.json` por correo, WhatsApp, pendrive o Drive.
 
 ### En el panel del orientador
@@ -121,6 +128,7 @@ Al final de la carta hay un tablero con tres columnas: **Por hacer, Haciendo y H
 ### En la entrevista individual
 Usa la sección **🗣️ Para conversar con tu orientador(a)** de la carta del estudiante. Revisa con especial cuidado:
 - los perfiles con **confianza baja**: pudo responder demasiado rápido o tener un perfil muy mixto;
+- la **coincidencia entre métodos DISC** (Campamento frente a Expedición): si es baja, compara lo que dice con lo que hace;
 - la **coherencia Holland + DISC**: si es baja, conversa si sus intereses y su forma de actuar apuntan a lugares distintos;
 - la **licencia del teleférico**: qué hizo bajo presión comparado con lo que dijo en las situaciones del Catatumbo;
 - las coincidencias y contradicciones entre sus intereses y sus habilidades;
@@ -207,7 +215,15 @@ El modelo DISC de William M. Marston (1928) usa los mismos dos ejes que la Exped
 | **S** Estabilidad | Calma (Guardián) | Paciente, cooperador y constante |
 | **C** Cumplimiento | Precisión (Estratega) | Analítico, metódico y detallista |
 
-- La **intensidad D, I, S y C** es el mismo porcentaje de cada tendencia (suman 100 %).
+**Campamento de Mucubají (medición directa).** Es un inventario de **elección forzada**, el formato del DISC clásico:
+- En cada uno de los 12 momentos, la acción elegida como «más» suma 1 a su dimensión y la elegida como «menos» suma 1 en contra.
+- El **balance** de cada dimensión es «más − menos» y va de −12 a +12. La intensidad del Campamento es (balance + 12) ÷ 24 × 100.
+- Para combinar, el balance se convierte en porcentaje: (balance + 12) ÷ la suma de las cuatro dimensiones × 100.
+- **Confianza:** baja una alerta si la mediana de respuesta es menor de 4 segundos por momento (posible lectura rápida) y otra si el perfil es plano (las cuatro dimensiones a 4 puntos o menos). Alta sin alertas, Media con una y Baja con dos.
+
+**Perfil DISC final (multimétodo).** Combina dos métodos distintos: **60 %** lo que el estudiante dice que haría (Campamento) y **40 %** lo que hizo en la Expedición (conducta observada). La **intensidad D, I, S y C** final es esa mezcla de porcentajes (suman cerca de 100 %). Si solo está hecha la Expedición, se muestra una primera lectura basada en ella.
+
+**Coincidencia entre métodos:** Alta si la dimensión principal de la Expedición es la misma que la del Campamento; Media si una es la secundaria de la otra; Baja en los demás casos. Una coincidencia baja es un tema para la entrevista: lo que alguien cree de sí y lo que hace bajo presión no siempre coinciden.
 - El **código DISC** se escribe con la letra principal en mayúscula y la secundaria en minúscula: por ejemplo, **Is**.
 - Cada par de letras tiene un nombre: DI = Impulsor persuasivo, DS = Ejecutor constante, DC = Resolutor exigente, IS = Consejero cercano, IC = Comunicador analítico, SC = Especialista confiable.
 
@@ -279,6 +295,7 @@ El catálogo nacional reúne 123 carreras en 9 áreas (salud; ingeniería, arqui
 | La tormenta de la tripulación | 160 |
 | Brújula de valores | 160 |
 | Expedición al tepuy | 180 |
+| Campamento de la tripulación | 170 |
 | Puerto del futuro | 180 |
 | Operador del teleférico | 220 |
 | Cada acierto en «¿Mito o realidad?» (primera vez) | 10 |

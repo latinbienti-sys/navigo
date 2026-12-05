@@ -201,8 +201,8 @@
   };
 
   // ===== Mapa =====
-  const POS_WIDE = [[8, 76], [20, 32], [32, 72], [44, 30], [56, 72], [68, 30], [79, 72], [91, 26]];
-  const POS_NARROW = [[26, 92], [72, 80], [28, 68], [72, 56], [28, 44], [72, 32], [28, 20], [70, 8]];
+  const POS_WIDE = [[7, 76], [17, 32], [28, 72], [38, 30], [49, 72], [59, 32], [70, 72], [80, 32], [92, 22]];
+  const POS_NARROW = [[26, 93], [72, 83], [28, 72], [72, 62], [28, 51], [72, 41], [28, 30], [72, 19], [32, 8]];
   const lugares = (c, max = 4) => { const l = c.donde || []; return l.slice(0, max).map(esc).join(" · ") + (l.length > max ? ` · <i>y ${l.length - max} más</i>` : ""); };
   const areaDe = (c) => (D.AREAS && D.AREAS[c.area]) || { nombre: "Otras", icono: "📌" };
   VIEWS.mapa = function () {
@@ -222,12 +222,12 @@
         <button class="btn ghost sm" data-go="inicio">✏️ Mi bitácora</button>
       </div>
       ${(() => {
-        const ds = S.estilo && S.estilo.secundario ? discDe(S.estilo) : null;
-        if (!ds) return `<div class="card" style="margin-bottom:14px;border-left:5px solid #c27c0e"><b>🆕 Nuevo:</b> <span class="small">al completar la Expedición al tepuy descubrirás tu <b>perfil DISC</b> y cómo encaja con tu <b>código Holland</b>.</span></div>`;
+        const ds = (S.estilo && S.estilo.secundario) || S.discJuego ? discDe(S.estilo || null, S.discJuego || null) : null;
+        if (!ds) return `<div class="card" style="margin-bottom:14px;border-left:5px solid #c27c0e"><b>🆕 Nuevo:</b> <span class="small">en la Expedición al tepuy y el Campamento de Mucubají descubrirás tu <b>perfil DISC</b> y cómo encaja con tu <b>código Holland</b>.</span></div>`;
         const dp = D.DISC.dim[ds.p];
         return `<div class="card row" style="margin-bottom:14px;border-left:5px solid ${dp.color};justify-content:space-between;gap:10px;flex-wrap:wrap">
           <div><b>🆕 Tu perfil DISC:</b> <span class="code" style="font-size:1.3rem;color:${dp.color}">${ds.codigo} · ${esc(ds.combo.n)}</span>
-          <div class="small muted">Comparado con tus intereses Holland${S.intereses ? ` (${hollandCode()})` : ""}.</div></div>
+          <div class="small muted">${ds.fuentes === "ambas" ? "Expedición + Campamento" : ds.fuentes === "expedicion" ? "Primera lectura (Expedición). Se completa en el Campamento de Mucubají" : "Campamento de Mucubají"} · comparado con tus intereses Holland${S.intereses ? ` (${hollandCode()})` : ""}.</div></div>
           <button class="btn sm" data-go="perfil">Ver mi perfil DISC + Holland →</button></div>`;
       })()}
       <div class="map-wrap">
@@ -741,19 +741,30 @@
   function ritmoTxt(s) { return s < 3 ? "decisiones ágiles" : s > 7 ? "decisiones reflexivas" : "ritmo equilibrado"; }
   // ----- Lectura DISC (Marston) del estilo de la Expedición -----
   const LETRA_DISC = { accion: "D", conexion: "I", calma: "S", precision: "C" };
-  function discDe(E) {
-    if (!E || !E.shares) return null;
-    const X = D.DISC, sc = {};
-    X.orden.forEach((L) => (sc[L] = E.shares[X.dim[L].tend] || 0));
-    const p = LETRA_DISC[E.principal], s = LETRA_DISC[E.secundario];
+  // Perfil DISC. Fuentes: E = Expedición (conducta observada) y M = Campamento (elección forzada).
+  // Con ambas se combinan 60 % Campamento + 40 % Expedición (evaluación multimétodo).
+  function discDe(E, M) {
+    if (M === undefined && E === S.estilo) M = S.discJuego;
+    const X = D.DISC, exp = {}, sc = {};
+    const hayE = !!(E && E.shares), hayM = !!(M && M.shares);
+    if (!hayE && !hayM) return null;
+    X.orden.forEach((L) => (exp[L] = hayE ? E.shares[X.dim[L].tend] || 0 : 0));
+    X.orden.forEach((L) => (sc[L] = hayE && hayM ? Math.round(0.6 * M.shares[L] + 0.4 * exp[L]) : hayM ? M.shares[L] : exp[L]));
+    const ord = X.orden.slice().sort((a, b) => sc[b] - sc[a]);
+    const p = ord[0], s = ord[1];
     const par = X.orden.filter((L) => L === p || L === s).join("");
     const combo = X.combos[par] || { n: X.dim[p].nombre, d: "" };
+    let convergencia = null;
+    if (hayE && hayM) {
+      const eo = X.orden.slice().sort((a, b) => exp[b] - exp[a]);
+      convergencia = eo[0] === M.principal ? "Alta" : (eo[0] === M.secundario || eo[1] === M.principal) ? "Media" : "Baja";
+    }
     // Notación DISC: letra mayúscula principal + minúscula secundaria (p. ej., «Di»)
-    return { p, s, scores: sc, codigo: p + s.toLowerCase(), combo };
+    return { p, s, scores: sc, codigo: p + s.toLowerCase(), combo, fuentes: hayE && hayM ? "ambas" : hayM ? "campamento" : "expedicion", convergencia, exp, juego: hayM ? M : null };
   }
   // Integración DISC + Holland: ¿la forma de actuar coincide con lo que interesa?
-  function discHolland(E) {
-    const ds = discDe(E);
+  function discHolland(E, M) {
+    const ds = discDe(E, M);
     if (!ds || !S.intereses || !Object.keys(S.intereses).length) return null;
     const code = hollandCode(), X = D.DISC.dim;
     let pts = 0;
@@ -765,11 +776,11 @@
     const nivel = pts >= 6 ? "Alta" : pts >= 3 ? "Media" : "Baja";
     return { ds, code, pts, nivel };
   }
-  function discHtml(E) {
-    const ds = discDe(E); if (!ds) return "";
+  function discHtml(E, M) {
+    const ds = discDe(E, M); if (!ds) return "";
     const X = D.DISC, dp = X.dim[ds.p], dsec = X.dim[ds.s];
     const meta = {}; X.orden.forEach((L) => (meta[L] = { corto: `${L} · ${X.dim[L].nombre}` }));
-    const ih = discHolland(E);
+    const ih = discHolland(E, M);
     let integ = "";
     if (ih) {
       const R0 = D.RIASEC[ih.code[0]];
@@ -795,8 +806,12 @@
             <p class="small" style="margin:.3em 0"><b>Te sentirás cómodo(a) en</b> ${dp.trabajo}.</p>
             <p class="small muted" style="margin:.3em 0"><b>Cómo comunicarse contigo:</b> ${dp.comunica}</p>
           </div>
-          <div style="flex:1 1 220px"><h4 style="margin-top:0">Intensidad D · I · S · C</h4>${bars(ds.scores, meta, (L) => X.dim[L].color)}</div>
+          <div style="flex:1 1 220px"><h4 style="margin-top:0">Intensidad D · I · S · C</h4>${bars(ds.scores, meta, (L) => X.dim[L].color)}
+            <p class="small muted" style="margin-top:8px">${ds.fuentes === "ambas"
+              ? `Combina lo que <b>elegiste</b> en el Campamento de Mucubají (60 %) con lo que <b>hiciste</b> en la Expedición al tepuy (40 %). Coincidencia entre ambos: <b>${ds.convergencia}</b>.`
+              : ds.fuentes === "campamento" ? "Calculado con el Campamento de Mucubají." : "Primera lectura, basada en la Expedición al tepuy. Se completa en el Campamento de Mucubají."}</p></div>
         </div>
+        ${ds.fuentes === "ambas" && ds.convergencia === "Baja" ? `<p class="small" style="margin:.6em 0 0">🔎 Lo que dices que harías y lo que hiciste en la misión apuntan a estilos distintos. Es normal en la adolescencia y vale la pena conversarlo con tu orientador(a).</p>` : ""}
       </div>${integ}`;
   }
   function cuadrante(sh) {
@@ -837,9 +852,86 @@
       </div>
       <p class="small muted">Confianza del perfil: <b>${E.confianza}</b>${E.alertas.length ? " — " + E.alertas.map(esc).join(" ") : ". Tus respuestas fueron consistentes y pausadas."}</p>`;
   }
+  // ===== 6. Campamento de la tripulación (minijuego DISC de elección forzada) =====
+  VIEWS.disc = function (arg) {
+    const e = est("disc");
+    if (S.discJuego && arg !== "repetir") return resultadoDisc();
+    const X = D.DISC, sits = shuffle(X.situaciones.map((s, k) => ({ ...s, k })));
+    const most = { D: 0, I: 0, S: 0, C: 0 }, least = { D: 0, I: 0, S: 0, C: 0 };
+    const hist = [], tiempos = [];
+    let i = 0, sel = null, t0 = 0, orden = [];
+    function render() {
+      if (i >= sits.length) return terminar();
+      const sc = sits[i];
+      if (sel === null) { orden = shuffle(X.orden); t0 = performance.now(); }
+      const paso = sel === null ? "most" : "least";
+      const llamas = "🔥".repeat(Math.floor(i / 2)) || "🪵";
+      app.innerHTML = `${backBtn()}${stHead(e)}
+        <div class="card stack">
+          <div class="row" style="justify-content:space-between"><b>Momento ${i + 1} de ${sits.length}</b><span class="small" title="La fogata crece con cada momento">Fogata: ${llamas}</span></div>
+          <div class="progress"><span style="width:${(i / sits.length) * 100}%;background:${e.color}"></span></div>
+          <p style="font-size:1.15rem;margin:.4em 0"><span style="font-size:1.6rem">${sc.i}</span> ${esc(sc.s)}</p>
+          <div class="disc-paso ${paso}">${paso === "most" ? "👍 Toca lo que <b>MÁS</b> harías tú" : "👎 Ahora toca lo que <b>MENOS</b> harías tú"}</div>
+          <div class="disc-opts">${orden.map((L) => `<button class="disc-opt ${sel === L ? "is-most" : ""}" data-l="${L}" ${sel === L ? "disabled" : ""}>${sel === L ? '<span class="disc-tag">👍 Más</span>' : ""}${esc(sc.o[L])}</button>`).join("")}</div>
+          <div class="row" style="justify-content:space-between">
+            <span class="muted small">No hay respuestas buenas ni malas: elige pensando en cómo eres de verdad.</span>
+            ${sel !== null || hist.length ? `<button class="btn ghost sm" id="undo">↶ Deshacer</button>` : ""}
+          </div>
+        </div>`;
+      $$(".disc-opt").forEach((b) => b.addEventListener("click", () => elegir(b.dataset.l)));
+      const u = $("#undo"); if (u) u.addEventListener("click", deshacer);
+    }
+    function elegir(L) {
+      if (sel === null) { sel = L; render(); return; }
+      if (L === sel) return;
+      most[sel]++; least[L]++;
+      tiempos.push(performance.now() - t0);
+      hist.push({ k: sits[i].k, mas: sel, menos: L, orden });
+      sel = null; i++; render();
+    }
+    function deshacer() {
+      if (sel !== null) { sel = null; render(); return; }
+      const h = hist.pop(); if (!h) return;
+      most[h.mas]--; least[h.menos]--; tiempos.pop(); i--; sel = null; render();
+    }
+    function terminar() {
+      const n = sits.length, raw = {}, inten = {}, shares = {};
+      X.orden.forEach((L) => { raw[L] = most[L] - least[L]; inten[L] = Math.round(((raw[L] + n) / (2 * n)) * 100); });
+      const tot = X.orden.reduce((a, L) => a + raw[L] + n, 0);
+      X.orden.forEach((L) => (shares[L] = Math.round(((raw[L] + n) / tot) * 100)));
+      const ord = X.orden.slice().sort((a, b) => raw[b] - raw[a] || most[b] - most[a]);
+      shares[ord[0]] += 100 - X.orden.reduce((a, L) => a + shares[L], 0);
+      const ts = tiempos.slice().sort((a, b) => a - b), med = ts.length ? ts[Math.floor(ts.length / 2)] / 1000 : 0;
+      const alertas = [];
+      if (med < 4) alertas.push("Respondió muy rápido (menos de 4 segundos por momento): puede que no haya leído todas las opciones.");
+      if (Math.max(...X.orden.map((L) => raw[L])) - Math.min(...X.orden.map((L) => raw[L])) <= 4) alertas.push("Perfil plano: las cuatro dimensiones salieron parecidas; conviene conversarlo.");
+      S.discJuego = { most, least, raw, intensidad: inten, shares, principal: ord[0], secundario: ord[1], medianaSeg: Math.round(med * 10) / 10,
+        alertas, confianza: alertas.length === 0 ? "Alta" : alertas.length === 1 ? "Media" : "Baja", respuestas: hist.map((h) => ({ k: h.k, mas: h.mas, menos: h.menos })) };
+      save();
+      resultadoDisc();
+    }
+    render();
+  };
+  function resultadoDisc() {
+    const M = S.discJuego, X = D.DISC;
+    const meta = {}; X.orden.forEach((L) => (meta[L] = { corto: `${L} · ${X.dim[L].nombre}` }));
+    const tabla = X.orden.map((L) => `<tr><td><b style="color:${X.dim[L].color}">${L}</b> ${X.dim[L].nombre}</td><td>${M.most[L]}</td><td>${M.least[L]}</td><td><b>${M.raw[L] > 0 ? "+" : ""}${M.raw[L]}</b></td></tr>`).join("");
+    finishStation("disc", `
+      <p>🔥 ¡La fogata está encendida! Así respondiste en los 12 momentos del campamento:</p>
+      <div class="grid g2">
+        <div><h4>Lo que dijiste que harías</h4>${bars(M.intensidad, meta, (L) => X.dim[L].color)}</div>
+        <div class="table-wrap"><table class="small"><thead><tr><th>Dimensión</th><th>👍 Más</th><th>👎 Menos</th><th>Balance</th></tr></thead><tbody>${tabla}</tbody></table>
+          <p class="small muted">Confianza de las respuestas: <b>${M.confianza}</b>${M.alertas.length ? " — " + M.alertas.map(esc).join(" ") : "."}</p></div>
+      </div>
+      <h3 style="margin-top:12px">Tu perfil DISC final</h3>
+      ${S.estilo && S.estilo.shares ? estiloDiscSolo() : discHtml(null, M)}
+      <p class="muted small">DISC describe tendencias de comportamiento (Marston, 1928), no capacidades. Todas las personas usamos los cuatro estilos según la situación.</p>`);
+  }
+  function estiloDiscSolo() { return discHtml(S.estilo, S.discJuego); }
+
   VIEWS.perfil = function () {
-    if (!S.estilo || !S.estilo.shares) return go("mapa");
-    app.innerHTML = `${backBtn()}<div class="card"><h2 style="margin-top:0">🧩 Tu perfil de comportamiento: DISC + Holland</h2>${estiloHtml()}
+    if (!(S.estilo && S.estilo.shares) && !S.discJuego) return go("mapa");
+    app.innerHTML = `${backBtn()}<div class="card"><h2 style="margin-top:0">🧩 Tu perfil de comportamiento: DISC + Holland</h2>${S.estilo && S.estilo.shares ? estiloHtml() : discHtml(null, S.discJuego)}
       <p class="muted small">DISC describe <b>tendencias</b> de comportamiento observable (Marston, 1928). Es una guía para conocerte y comunicarte mejor, no una etiqueta.</p></div>`;
   };
   function resultadoEstilo() {
@@ -1569,7 +1661,8 @@
       perfil: S.perfil, xp: S.xp, rango: rango(S.xp).n, codigo: hollandCode(),
       intereses: S.intereses, aptitudes: S.aptitudes, competencias: S.competencias.scores,
       valores: S.valores.scores, valoresOrden: S.valores.orden, mitos: S.mitos, estilo: S.estilo, teleferico: S.teleferico,
-      disc: (() => { const ih = discHolland(S.estilo), ds = discDe(S.estilo); return ds ? { codigo: ds.codigo, perfil: ds.combo.n, scores: ds.scores, coherenciaHolland: ih ? ih.nivel : null } : null; })(),
+      discJuego: S.discJuego || null,
+      disc: (() => { const ih = discHolland(S.estilo), ds = discDe(S.estilo); return ds ? { codigo: ds.codigo, perfil: ds.combo.n, scores: ds.scores, fuentes: ds.fuentes, convergencia: ds.convergencia, coherenciaHolland: ih ? ih.nivel : null } : null; })(),
       carreras: top.slice(0, 6).map((c) => ({ n: c.n, afinidad: c.score })),
       plan: S.plan ? { sprint: S.plan.sprint, metasLogradas: S.plan.cerradas } : null
     };
@@ -1652,7 +1745,7 @@
         <div class="card"><h3>Competencias blandas promedio</h3>${bars(compAvg, D.COMPETENCIAS, () => "#7a5af5")}
           <p class="small" style="margin-top:10px">💡 Sugerencia de taller grupal: trabajar <b>${low.join("</b> y <b>")}</b>.</p></div>
         <div class="card"><h3>Estilos de comportamiento (DISC)</h3>
-          <div class="bars">${TK.map((k) => [k, GRUPO.filter((g) => g.estilo && g.estilo.principal === k).length]).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="bar-row"><span>${LETRA_DISC[k]} · ${D.TENDENCIAS_ESTILO[k].estilo}</span><div class="bar"><span style="width:${(v / GRUPO.length) * 100}%;background:${D.TENDENCIAS_ESTILO[k].color}"></span></div><span>${v}</span></div>`).join("")}</div>
+          <div class="bars">${TK.map((k) => [k, GRUPO.filter((g) => { const ds = discDe(g.estilo || null, g.discJuego || null); return ds && ds.p === LETRA_DISC[k]; }).length]).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="bar-row"><span>${LETRA_DISC[k]} · ${D.DISC.dim[LETRA_DISC[k]].nombre}</span><div class="bar"><span style="width:${(v / GRUPO.length) * 100}%;background:${D.TENDENCIAS_ESTILO[k].color}"></span></div><span>${v}</span></div>`).join("")}</div>
           <p class="small" style="margin-top:10px">⚠️ Perfiles con confianza baja (revisar en entrevista): <b>${GRUPO.filter((g) => g.estilo && g.estilo.confianza === "Baja").length}</b></p></div>
       </div>
       <div class="card" style="margin-top:16px">
@@ -1675,7 +1768,7 @@
     return [p.nombre || "—", p.edad || "—", p.anio || "—", g.codigo || "—", top(g.aptitudes, D.APTITUDES), top(g.competencias, D.COMPETENCIAS),
       g.valoresOrden && D.VALORES[g.valoresOrden[0]] ? D.VALORES[g.valoresOrden[0]].nombre : "—",
       g.estilo && D.TENDENCIAS_ESTILO[g.estilo.principal] ? D.TENDENCIAS_ESTILO[g.estilo.principal].estilo : "—",
-      (() => { const ds = g.estilo && g.estilo.secundario ? discDe(g.estilo) : null; return ds ? `${ds.codigo} · ${ds.combo.n}` : "—"; })(),
+      (() => { const ds = (g.estilo && g.estilo.secundario) || g.discJuego ? discDe(g.estilo || null, g.discJuego || null) : null; return ds ? `${ds.codigo} · ${ds.combo.n}` : "—"; })(),
       (g.estilo && g.estilo.confianza) || "—",
       g.teleferico ? `${g.teleferico.general} ${"★".repeat(g.teleferico.estrellas)}` : "—",
       (g.carreras && g.carreras[0] && g.carreras[0].n) || "—"];
@@ -1698,7 +1791,7 @@
         <div class="card"><b>⚡ Comportamientos — competencias genéricas</b><p class="small">Ocho situaciones de juicio situacional revelan habilidades blandas tomadas del Manual Descriptivo de Competencias Genéricas (Gaceta Oficial N.º 38.924), que la tesis de Carmona (ULA, 2022) propone para la selección del talento humano por competencias.</p></div>
         <div class="card"><b>💎 Valores — comparación por pares</b><p class="small">Dieciséis duelos entre ocho valores laborales producen un orden de prioridades personal, insumo clave para el proyecto de vida.</p></div>
         <div class="card"><b>🏕️ Estilo de comportamiento — evaluación basada en juego</b><p class="small">Una misión de rescate en el tepuy Roraima registra decisiones, tiempos, riesgo asumido, reparto de recursos, consulta de información y persistencia ante el error. Se interpreta con un modelo de dos ejes —ritmo (acelerado/pausado) y foco (tareas/personas)— de la tradición de los estilos sociales (Merrill y Reid), que da cuatro estilos: Pionero, Inspirador, Guardián y Estratega. Incluye un índice de confianza del perfil.</p></div>
-        <div class="card"><b>🧩 Perfil DISC + Holland</b><p class="small">Los mismos dos ejes se interpretan con el modelo DISC de William M. Marston (1928): <b>D</b>ominancia (Pionero), <b>I</b>nfluencia (Inspirador), E<b>s</b>tabilidad (Guardián) y <b>C</b>umplimiento (Estratega). El perfil combina el estilo principal y el secundario (p. ej., «Di · Impulsor persuasivo») y se cruza con el código RIASEC de Holland para medir la coherencia entre lo que te interesa y cómo actúas. DISC describe comportamiento observable: es una guía para comunicarse mejor, no un diagnóstico clínico ni una etiqueta.</p></div>
+        <div class="card"><b>🧩 Perfil DISC + Holland</b><p class="small">Los mismos dos ejes se interpretan con el modelo DISC de William M. Marston (1928): <b>D</b>ominancia (Pionero), <b>I</b>nfluencia (Inspirador), E<b>s</b>tabilidad (Guardián) y <b>C</b>umplimiento (Estratega). En el <b>Campamento de la Laguna de Mucubají</b> se mide además de forma directa, con el formato de elección forzada del DISC clásico: en 12 momentos el estudiante elige la acción que <b>más</b> y la que <b>menos</b> haría entre cuatro (una por dimensión). El perfil final combina lo que dice (60 %) con lo que hizo en la Expedición (40 %) e indica cuánto coinciden ambos métodos. El perfil combina el estilo principal y el secundario (p. ej., «Di · Impulsor persuasivo») y se cruza con el código RIASEC de Holland para medir la coherencia entre lo que te interesa y cómo actúas. DISC describe comportamiento observable: es una guía para comunicarse mejor, no un diagnóstico clínico ni una etiqueta.</p></div>
       </div>
       <div class="card" style="margin-top:16px"><b>🚡 Fase final: operador del Teleférico Mukumbarí</b><p class="small">Videojuego en tiempo real con 4 tramos, de Barinitas a Pico Espejo. El estudiante controla la velocidad frente a ráfagas de viento, responde a la radio de las estaciones, informa a los pasajeros y toma 4 decisiones críticas con tiempo límite. Evalúa toma de decisiones, análisis, gestión del riesgo, trabajo en equipo, liderazgo y habilidades socioemocionales, y entrega una «licencia de operador» al superar la prueba.</p></div>
 
@@ -1714,6 +1807,7 @@
           <tr><td>Competencias blandas</td><td>Pruebas de juicio situacional (SJT) + competencias genéricas de la G.O. 38.924 + marco socioemocional CASEL</td><td>Catatumbo</td></tr>
           <tr><td>Valores de trabajo</td><td>Valores laborales de Super y teoría de valores humanos de Schwartz; comparación por pares (Thurstone)</td><td>Salto Ángel</td></tr>
           <tr><td>Estilo de comportamiento</td><td>Modelo DISC de Marston (1928) y estilos sociales de Merrill y Reid (ejes de ritmo/asertividad y foco/sensibilidad)</td><td>Tepuy Roraima</td></tr>
+          <tr><td>Perfil DISC directo</td><td>Inventario de elección forzada «más / menos» (formato ipsativo del DISC clásico) y validación convergente multimétodo (Campbell y Fiske, 1959): autorreporte + conducta observada</td><td>Laguna de Mucubají</td></tr>
           <tr><td>Coherencia intereses–comportamiento</td><td>Cruce del código RIASEC de Holland con el perfil DISC (afinidades D–Emprendedor/Realista, I–Social/Emprendedor/Artístico, S–Social/Convencional, C–Investigador/Convencional/Realista)</td><td>Roraima y carta de navegación</td></tr>
           <tr><td>Evaluación mediante juego</td><td>Evidence-Centered Design (Mislevy) y evaluación encubierta (Shute): cada acción en el juego es una evidencia de una competencia</td><td>Roraima y teleférico</td></tr>
           <tr><td>Decisiones, liderazgo y cooperación bajo presión</td><td>NOTECHS / Crew Resource Management (habilidades no técnicas de operadores en aviación europea)</td><td>Teleférico</td></tr>
@@ -1737,6 +1831,7 @@
         <li>República Bolivariana de Venezuela (2008). Gaceta Oficial N.º 38.924: Manual Descriptivo de Competencias Genéricas.</li>
         <li>Holland, J. L. (1997). <i>Making Vocational Choices.</i> PAR.</li>
         <li>Marston, W. M. (1928). <i>Emotions of Normal People.</i> Kegan Paul.</li>
+        <li>Campbell, D. T. y Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. <i>Psychological Bulletin, 56</i>(2), 81-105.</li>
         <li>Merrill, D. W. y Reid, R. H. (1981). <i>Personal Styles and Effective Performance.</i> Chilton.</li>
         <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/" target="_blank" rel="noopener">World Economic Forum (2025). Future of Jobs Report 2025.</a></li>
         <li><a href="https://redined.educacion.gob.es/xmlui/handle/11162/257563" target="_blank" rel="noopener">Gamificación como herramienta para promover la madurez vocacional en estudiantes de bachillerato (REDINED).</a></li>

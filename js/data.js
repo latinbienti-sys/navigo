@@ -274,6 +274,34 @@ window.NAVIGO_DATA = (function () {
         trabajo: "ambientes ordenados, con criterios de calidad, datos y tiempo para analizar",
         comunica: "Dale información precisa, por escrito si es posible, y tiempo para pensar." }
     },
+    // Minijuego «Campamento en la Laguna de Mucubají»: formato de elección forzada
+    // (más / menos como yo) del DISC clásico. Cada situación ofrece una acción por dimensión.
+    situaciones: [
+      { s: "Llegan al campamento y hay que montar las carpas antes de que oscurezca.", i: "⛺",
+        o: { D: "Reparto las tareas y pongo a todos a trabajar ya.", I: "Animo al grupo con música y bromas para que sea divertido.", S: "Ayudo a quien se esté quedando atrás con su carpa.", C: "Leo las instrucciones para que las carpas queden bien armadas." } },
+      { s: "El grupo debe elegir la ruta de caminata de mañana.", i: "🥾",
+        o: { D: "Propongo la ruta más retadora y defiendo mi idea.", I: "Convenzo a todos de ir por la ruta con las mejores vistas para fotos.", S: "Pregunto qué prefiere cada uno para que nadie quede incómodo.", C: "Comparo distancia, clima y altura antes de opinar." } },
+      { s: "Se acaba la leña y hace mucho frío en el páramo.", i: "🔥",
+        o: { D: "Salgo de inmediato a buscar leña con quien quiera venir.", I: "Organizo un juego para mantenernos calientes mientras tanto.", S: "Comparto mis cobijas y reviso que todos estén abrigados.", C: "Calculo cuánta leña queda y cuánto nos va a durar." } },
+      { s: "Dos compañeros discuten por quién cocina hoy.", i: "🍲",
+        o: { D: "Decido yo quién cocina para terminar la discusión.", I: "Hago una broma para bajar la tensión y propongo cocinar juntos.", S: "Escucho a los dos con calma hasta que se entiendan.", C: "Propongo una tabla de turnos justa para toda la semana." } },
+      { s: "Un guía del parque ofrece enseñarles algo nuevo.", i: "🧭",
+        o: { D: "Pido aprender a guiar al grupo por la ruta.", I: "Pido que nos cuente leyendas del páramo para contarlas después.", S: "Pido aprender primeros auxilios para cuidar al grupo.", C: "Pido aprender a leer el mapa y la brújula con precisión." } },
+      { s: "Hay un concurso entre campamentos.", i: "🏆",
+        o: { D: "Quiero ganar: armo la estrategia y dirijo al equipo.", I: "Me encargo de la presentación y de animar al público.", S: "Me aseguro de que todos participen, aunque no ganemos.", C: "Reviso las reglas para que no nos descalifiquen." } },
+      { s: "Empieza a llover de repente.", i: "🌧️",
+        o: { D: "Doy instrucciones claras para proteger el equipo.", I: "Mantengo el buen ánimo: ¡esto también es aventura!", S: "Ayudo sin hacer ruido a guardar las cosas de todos.", C: "Reviso qué se mojó y anoto lo que hay que secar." } },
+      { s: "Llega alguien nuevo que no conoce a nadie.", i: "👋",
+        o: { D: "Le doy una tarea para que se integre rápido.", I: "Se lo presento a todos y lo meto en la conversación.", S: "Me quedo con esa persona para que se sienta acompañada.", C: "Le explico las normas y los horarios del campamento." } },
+      { s: "Te piden hablar frente a todo el campamento.", i: "🎤",
+        o: { D: "Hablo directo y le propongo un reto a todos.", I: "Cuento una historia divertida y hago participar al público.", S: "Agradezco al grupo y hablo de lo que vivimos juntos.", C: "Preparo con cuidado lo que voy a decir, con datos." } },
+      { s: "El plan del día cambia a última hora.", i: "🔄",
+        o: { D: "Me adapto rápido y propongo el nuevo plan.", I: "Lo veo como una oportunidad para algo emocionante.", S: "Me cuesta un poco, pero apoyo al grupo con el cambio.", C: "Pregunto por qué cambió y qué riesgos tiene el plan nuevo." } },
+      { s: "Al final del día evalúan cómo salió todo.", i: "📝",
+        o: { D: "Digo lo que hay que mejorar, sin rodeos.", I: "Celebro lo bueno y reconozco a cada persona.", S: "Pregunto cómo se sintió cada uno.", C: "Repaso punto por punto qué funcionó y qué no." } },
+      { s: "Hay que elegir quién guarda el dinero del grupo.", i: "💰",
+        o: { D: "Me ofrezco y tomo las decisiones de gasto.", I: "Propongo a alguien de confianza y convenzo al grupo.", S: "Apoyo lo que decida la mayoría.", C: "Propongo llevar las cuentas por escrito y revisarlas juntos." } }
+    ],
     // Combinaciones de estilo principal + secundario (sin importar el orden).
     combos: {
       DI: { n: "Impulsor persuasivo", d: "Lideras con energía y convences a otros para lograr metas ambiciosas." },
@@ -362,7 +390,8 @@ window.NAVIGO_DATA = (function () {
     { id: "habilidades", lugar: "Médanos de Coro", titulo: "Desafíos de habilidades", icono: "🏜️", color: "#e07a2f", desc: "Cinco minijuegos que miden memoria, lógica, lenguaje, cálculo y creatividad.", xp: 250 },
     { id: "competencias", lugar: "Relámpago del Catatumbo", titulo: "La tormenta de la tripulación", icono: "⚡", color: "#7a5af5", desc: "Situaciones reales del liceo y la comunidad: ¿cómo actúas? Revela tus habilidades blandas.", xp: 160 },
     { id: "valores", lugar: "Salto Ángel – Canaima", titulo: "Brújula de valores", icono: "🌊", color: "#21a67a", desc: "Elige entre dos caminos. Descubre lo que más te importa en tu vida profesional.", xp: 160 },
-    { id: "expedicion", lugar: "Tepuy Roraima", titulo: "Expedición al tepuy", icono: "🏕️", color: "#c27c0e", desc: "Una misión de rescate llena de decisiones. Al final descubres tu perfil DISC y cómo encaja con tus intereses Holland.", xp: 180 },
+    { id: "expedicion", lugar: "Tepuy Roraima", titulo: "Expedición al tepuy", icono: "🏕️", color: "#c27c0e", desc: "Una misión de rescate llena de decisiones. Observa cómo actúas: es la primera pista de tu perfil DISC.", xp: 180 },
+    { id: "disc", lugar: "Laguna de Mucubají", titulo: "Campamento de la tripulación", icono: "🔥", color: "#8e44ad", desc: "Doce momentos del campamento: elige lo que más y lo que menos harías. Mide tu perfil DISC.", xp: 170 },
     { id: "mundo", lugar: "Archipiélago Los Roques", titulo: "Puerto del futuro", icono: "🏝️", color: "#0aa5b8", desc: "Tendencias del mundo laboral y el reto «¿Mito o realidad?».", xp: 180 },
     { id: "teleferico", lugar: "Teleférico Mukumbarí", titulo: "Operador del teleférico", icono: "🚡", color: "#d62839", desc: "Fase final jugable: opera la cabina del teleférico más alto del mundo desde Barinitas hasta Pico Espejo.", xp: 220 },
     { id: "carta", lugar: "Pico Bolívar", titulo: "Tu carta de navegación", icono: "🧭", color: "#e0464f", desc: "Tu perfil completo, las carreras que mejor encajan contigo y tu plan de vida en sprints.", xp: 100 }

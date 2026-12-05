@@ -167,7 +167,7 @@ label.field input, label.field select {
 .node.next .bubble { animation: pulse 1.6s infinite; }
 @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent); } 50% { box-shadow: 0 0 0 14px transparent; } }
 @media (max-width: 640px) {
-  .map { aspect-ratio: 3 / 4; }
+  .map { aspect-ratio: 3 / 4.6; }
   .node { width: 96px; }
   .node .bubble { width: 50px; height: 50px; font-size: 1.5rem; border-width: 3px; }
   .node .lbl { font-size: .66rem; }
@@ -309,3 +309,15 @@ th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color:
   main { padding: 0; max-width: none; }
   .card { box-shadow: none; break-inside: avoid; }
 }
+
+/* ===== Campamento DISC (elección forzada más / menos) ===== */
+.disc-paso { padding: 10px 14px; border-radius: 12px; font-weight: 700; text-align: center; }
+.disc-paso.most { background: color-mix(in srgb, var(--ok, #21a67a) 16%, transparent); }
+.disc-paso.least { background: color-mix(in srgb, var(--bad, #e0464f) 16%, transparent); }
+.disc-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.disc-opt { position: relative; text-align: left; border: 2px solid var(--line); background: var(--card); color: inherit; border-radius: 16px; padding: 16px 14px; font: inherit; font-weight: 600; line-height: 1.35; box-shadow: var(--shadow); cursor: pointer; transition: transform .12s, border-color .12s; }
+.disc-opt:hover:not(:disabled) { transform: translateY(-2px); border-color: #8e44ad; }
+.disc-opt:focus-visible { outline: 3px solid #8e44ad; outline-offset: 2px; }
+.disc-opt.is-most { border-color: var(--ok, #21a67a); background: color-mix(in srgb, var(--ok, #21a67a) 12%, var(--card)); cursor: default; }
+.disc-tag { display: block; font-size: .8rem; font-weight: 800; margin-bottom: 4px; }
+@media (max-width: 640px) { .disc-opts { grid-template-columns: 1fr; } .disc-opt { padding: 14px 12px; } }

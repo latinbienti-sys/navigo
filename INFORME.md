@@ -1,6 +1,6 @@
 # Informe: Navigo, orientación vocacional gamificada para bachillerato en Venezuela
 
-**Fecha:** 13 de noviembre de 2026 · actualizado el 29 de noviembre de 2026 (catálogo nacional, fase del teleférico, modelo DISC + Holland y marco científico)
+**Fecha:** 13 de noviembre de 2026 · actualizado el 4 de diciembre de 2026 (catálogo nacional, fase del teleférico, modelo DISC + Holland, minijuego DISC y marco científico)
 **Ámbito:** liceos públicos y privados del estado Mérida, Venezuela
 **Producto:** prototipo web interactivo «Navigo, la ruta de tu talento» (carpeta `navigo/`)
 
@@ -36,9 +36,10 @@ Navigo es una ruta de juego por paisajes venezolanos. Cada estación capta una d
 | 3 | Relámpago del Catatumbo | Comportamientos y habilidades blandas | 8 situaciones de juicio situacional (liceo y comunidad) | Competencias genéricas de la G.O. 38.924 (Carmona, 2022) |
 | 4 | Salto Ángel, Canaima | Valores | 16 duelos por pares entre 8 valores laborales | Jerarquía de valores laborales |
 | 5 | Tepuy Roraima | Estilo de comportamiento | Misión de rescate de 10 escenas con métricas implícitas | Evaluación basada en juego; modelo DISC (Marston) y estilos sociales (Merrill y Reid), cruzados con Holland |
-| 6 | Archipiélago Los Roques | Información del mundo laboral | Tendencias, reto «¿Mito o realidad?» y explorador del catálogo nacional de 123 carreras | WEF 2025; contexto venezolano |
-| 7 | Teleférico Mukumbarí | Decisiones, análisis, riesgo, equipo, liderazgo y habilidades blandas | Videojuego en tiempo real: operar la cabina en 4 tramos hasta 4.765 m | NOTECHS/CRM, conciencia situacional de Endsley, BART, CASEL |
-| 8 | Pico Bolívar | Integración | Carta de navegación con perfil, afinidad con 123 carreras y un plan en *sprints* | Proyecto de vida (Savickas) y metodología ágil |
+| 6 | Laguna de Mucubají | Perfil DISC (medición directa) | Campamento de 12 momentos con elección forzada «más / menos» entre 4 acciones | Formato ipsativo del DISC clásico; validación multimétodo (Campbell y Fiske) |
+| 7 | Archipiélago Los Roques | Información del mundo laboral | Tendencias, reto «¿Mito o realidad?» y explorador del catálogo nacional de 123 carreras | WEF 2025; contexto venezolano |
+| 8 | Teleférico Mukumbarí | Decisiones, análisis, riesgo, equipo, liderazgo y habilidades blandas | Videojuego en tiempo real: operar la cabina en 4 tramos hasta 4.765 m | NOTECHS/CRM, conciencia situacional de Endsley, BART, CASEL |
+| 9 | Pico Bolívar | Integración | Carta de navegación con perfil, afinidad con 123 carreras y un plan en *sprints* | Proyecto de vida (Savickas) y metodología ágil |
 
 ### 4.1 Expedición al tepuy: evaluación del estilo basada en juego
 
@@ -68,6 +69,10 @@ Esta estación capta **cómo actúa** el estudiante, además de lo que dice pref
 - Un **índice de confianza** (alta, media o baja). Baja cuando la mitad o más de las decisiones se tomaron en menos de 2,5 s o cuando las dos tendencias principales difieren en menos de 5 puntos. En el panel del orientador esos casos aparecen señalados para revisarlos en la entrevista.
 
 **Lectura DISC.** Los dos ejes coinciden con los del modelo DISC de Marston (1928), por lo que cada tendencia se interpreta también como una dimensión DISC: Acción = **D**ominancia, Conexión = **I**nfluencia, Calma = E**s**tabilidad y Precisión = **C**umplimiento. El estudiante recibe su código DISC (letra principal en mayúscula y secundaria en minúscula, p. ej. «Is»), el nombre de su combinación (Impulsor persuasivo, Ejecutor constante, Resolutor exigente, Consejero cercano, Comunicador analítico o Especialista confiable), la intensidad de las cuatro dimensiones, los ambientes donde se sentiría cómodo y cómo comunicarse con él.
+
+**Campamento de la Laguna de Mucubají: medición directa del DISC.** Para no depender de una sola fuente, el perfil DISC se mide también con un minijuego propio. En 12 momentos de un campamento en el páramo (montar carpas, una discusión, la lluvia, un concurso, hablar en público, manejar el dinero del grupo), el estudiante ve cuatro acciones, una por dimensión, en orden aleatorio. Elige la que **más** haría y la que **menos** haría, el formato de elección forzada (ipsativo) del DISC clásico, que reduce la tendencia a responder lo socialmente deseable. El balance «más − menos» de cada dimensión va de −12 a +12. Se registra además el tiempo de respuesta y se marcan dos alertas: respuestas muy rápidas (mediana menor de 4 s) y perfil plano.
+
+**Perfil DISC multimétodo.** El perfil final combina el autorreporte del Campamento (60 %) con la conducta observada en la Expedición (40 %) y calcula la **coincidencia entre ambos métodos** (alta, media o baja), siguiendo la lógica de validación convergente de Campbell y Fiske (1959). Una coincidencia baja no invalida el resultado: señala una diferencia entre cómo se ve el estudiante y cómo actúa, que es materia de la entrevista.
 
 **Lectura integrada Holland + DISC.** El código RIASEC se compara con el perfil DISC usando afinidades orientativas (D con E y R; I con S, E y A; S con S y C; C con I, C y R). Las tres letras del código pesan 3, 2 y 1; una letra afín al estilo principal suma el doble de su peso y una afín solo al secundario suma su peso. Con 6 puntos o más la coherencia es alta, de 3 a 5 media y con menos de 3 baja. Una coherencia baja no se interpreta como error, sino como tema para la entrevista con el orientador. DISC describe comportamiento observable: es una guía de comunicación, no un diagnóstico clínico.
 
@@ -104,6 +109,7 @@ Al superar la prueba recibe una **licencia de operador** con estrellas, los 6 pu
 | Competencias blandas | Juicio situacional (SJT), G.O. 38.924 y marco CASEL |
 | Valores de trabajo | Super y Schwartz; comparación por pares de Thurstone |
 | Estilo de comportamiento | DISC de Marston (1928) y estilos sociales de Merrill y Reid |
+| Perfil DISC directo | Inventario de elección forzada «más / menos»; validación convergente multimétodo (Campbell y Fiske, 1959) |
 | Coherencia intereses–comportamiento | Cruce del código RIASEC con el perfil DISC |
 | Evaluación mediante juego | Evidence-Centered Design (Mislevy) y evaluación encubierta (Shute) |
 | Decisiones y trabajo bajo presión | NOTECHS / CRM; conciencia situacional de Endsley; BART |
@@ -155,6 +161,7 @@ Los minijuegos y las escalas son **instrumentos de exploración, no tests psicom
 - [El Diario (2025): bachilleres y carreras largas](https://eldiario.com/2025/07/23/bachilleres-egresados-escuelas-privadas-estudiar-carreras-largas/); [Diario de Los Andes: estudio UCAB](https://diariodelosandes.com/disminuye-el-numero-de-estudiantes-que-planea-emigrar-despues-de-graduarse-segun-estudio-de-la-ucab); [El Diario (2026): profesionales que cambian a oficios](https://eldiario.com/2026/04/20/cambio-carrera-profesionales-oficios-bajos-salarios/).
 - Ramos-Villagrasa, P. J. y Fernández-del-Río, E. (2023). [Predictive validity, applicant reactions, and influence of personal characteristics of a gamefully designed assessment](https://journals.copmadrid.org/jwop/art/jwop2023a18). *Journal of Work and Organizational Psychology, 39*(3), 169-178.
 - Marston, W. M. (1928). *Emotions of Normal People.* Kegan Paul.
+- Campbell, D. T. y Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. *Psychological Bulletin, 56*(2), 81-105.
 - Endsley, M. R. (1995). Toward a theory of situation awareness in dynamic systems. *Human Factors, 37*(1), 32-64.
 - Lejuez, C. W. et al. (2002). Evaluation of a behavioral measure of risk taking: the Balloon Analogue Risk Task (BART). *Journal of Experimental Psychology: Applied, 8*(2), 75-84.
 - Flin, R. et al. (2003). Development of the NOTECHS system for assessing pilots' CRM skills. *Human Factors and Aerospace Safety, 3*(2), 95-117.

@@ -18,8 +18,9 @@ Haz doble clic en `index.html`. No necesita servidor, instalación ni internet; 
 3. Relámpago del Catatumbo: competencias blandas (G.O. 38.924).
 4. Salto Ángel: valores (duelos por pares).
 5. Tepuy Roraima: estilo de comportamiento (misión de rescate con métricas implícitas), interpretado con DISC y cruzado con Holland.
-6. Los Roques: mundo laboral y reto «¿Mito o realidad?».
-7. Teleférico Mukumbarí: videojuego final como operador de la cabina (decisiones, análisis, riesgo, equipo, liderazgo y habilidades blandas).
-8. Pico Bolívar: carta de navegación, carreras afines y plan de vida en sprints.
+6. Laguna de Mucubají: minijuego DISC de elección forzada (más / menos), combinado con la Expedición.
+7. Los Roques: mundo laboral y reto «¿Mito o realidad?».
+8. Teleférico Mukumbarí: videojuego final como operador de la cabina (decisiones, análisis, riesgo, equipo, liderazgo y habilidades blandas).
+9. Pico Bolívar: carta de navegación, carreras afines y plan de vida en sprints.
 
 Los datos se guardan solo en el navegador (localStorage). El estudiante exporta un `.json` y el orientador lo carga en **Panel del orientador**.
